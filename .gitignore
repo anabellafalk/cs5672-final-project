@@ -1,0 +1,6 @@
+data/
+*.zip
+*.jpg
+*.png
+outputs/images/
+.ipynb_checkpoints/
