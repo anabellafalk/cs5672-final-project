@@ -1,0 +1,7 @@
+transformers==4.*
+pycocotools
+scipy
+numpy
+pillow
+matplotlib
+tqdm
