@@ -1,4 +1,4 @@
-transformers==4.*
+transformers
 pycocotools
 scipy
 numpy
