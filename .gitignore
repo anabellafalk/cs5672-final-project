@@ -4,3 +4,4 @@ data/
 *.png
 outputs/images/
 .ipynb_checkpoints/
+.venv/
