@@ -26,7 +26,7 @@ MAX_EDGES_TOUCHED = 1             # reject blobs cut off on 2+ image edges
 STUFF = ["wall", "building", "sky", "floor", "tree", "ceiling", "road", "grass",
          "sidewalk", "earth", "mountain", "plant", "water", "sea", "field", "sand",
          "river", "hill", "path", "stairs", "stairway", "runway", "land", "rock",
-         "fence", "railing", "snow", "dirt track", "skyscraper"]
+         "fence", "railing", "snow", "dirt track", "skyscraper", "window", "windowpane", "base"]
 
 MASK_DIR = f"{DRIVE_DIR}/target_masks"
 
