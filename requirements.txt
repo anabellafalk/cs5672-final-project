@@ -1,7 +1,0 @@
-transformers
-pycocotools
-scipy
-numpy
-pillow
-matplotlib
-tqdm

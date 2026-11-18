@@ -1,0 +1,4838 @@
+[
+ {
+  "image_id": "ADE_val_00001310",
+  "target_class_id": 15,
+  "target_class": "table",
+  "area_frac": 0.1205,
+  "bbox": [
+   148,
+   190,
+   468,
+   512
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000229",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.0299,
+  "bbox": [
+   0,
+   419,
+   208,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001519",
+  "target_class_id": 23,
+  "target_class": "sofa",
+  "area_frac": 0.0993,
+  "bbox": [
+   0,
+   280,
+   277,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000502",
+  "target_class_id": 25,
+  "target_class": "house",
+  "area_frac": 0.0707,
+  "bbox": [
+   33,
+   465,
+   252,
+   663
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000458",
+  "target_class_id": 73,
+  "target_class": "kitchen island",
+  "area_frac": 0.0598,
+  "bbox": [
+   97,
+   253,
+   300,
+   375
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000286",
+  "target_class_id": 130,
+  "target_class": "screen",
+  "area_frac": 0.0579,
+  "bbox": [
+   108,
+   45,
+   292,
+   195
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001509",
+  "target_class_id": 49,
+  "target_class": "fireplace",
+  "area_frac": 0.0926,
+  "bbox": [
+   196,
+   184,
+   412,
+   396
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001517",
+  "target_class_id": 10,
+  "target_class": "cabinet",
+  "area_frac": 0.0679,
+  "bbox": [
+   20,
+   263,
+   242,
+   423
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001828",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.0204,
+  "bbox": [
+   134,
+   312,
+   298,
+   372
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001117",
+  "target_class_id": 22,
+  "target_class": "painting",
+  "area_frac": 0.0406,
+  "bbox": [
+   222,
+   8,
+   354,
+   120
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000179",
+  "target_class_id": 35,
+  "target_class": "wardrobe",
+  "area_frac": 0.0883,
+  "bbox": [
+   147,
+   108,
+   283,
+   426
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001210",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.061,
+  "bbox": [
+   102,
+   195,
+   237,
+   239
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000865",
+  "target_class_id": 102,
+  "target_class": "van",
+  "area_frac": 0.0591,
+  "bbox": [
+   180,
+   155,
+   254,
+   219
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000062",
+  "target_class_id": 125,
+  "target_class": "pot",
+  "area_frac": 0.1102,
+  "bbox": [
+   2,
+   218,
+   121,
+   319
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000192",
+  "target_class_id": 62,
+  "target_class": "bookcase",
+  "area_frac": 0.128,
+  "bbox": [
+   155,
+   132,
+   341,
+   299
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000448",
+  "target_class_id": 14,
+  "target_class": "door",
+  "area_frac": 0.0272,
+  "bbox": [
+   2,
+   48,
+   21,
+   448
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000477",
+  "target_class_id": 14,
+  "target_class": "door",
+  "area_frac": 0.0898,
+  "bbox": [
+   418,
+   57,
+   505,
+   305
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001035",
+  "target_class_id": 22,
+  "target_class": "painting",
+  "area_frac": 0.0443,
+  "bbox": [
+   18,
+   182,
+   135,
+   322
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001233",
+  "target_class_id": 25,
+  "target_class": "house",
+  "area_frac": 0.0436,
+  "bbox": [
+   283,
+   182,
+   383,
+   254
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000055",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.0207,
+  "bbox": [
+   326,
+   295,
+   411,
+   477
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001150",
+  "target_class_id": 18,
+  "target_class": "curtain",
+  "area_frac": 0.0458,
+  "bbox": [
+   42,
+   1,
+   116,
+   241
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001467",
+  "target_class_id": 10,
+  "target_class": "cabinet",
+  "area_frac": 0.1533,
+  "bbox": [
+   333,
+   270,
+   681,
+   509
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001331",
+  "target_class_id": 149,
+  "target_class": "flag",
+  "area_frac": 0.1123,
+  "bbox": [
+   0,
+   37,
+   189,
+   304
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001437",
+  "target_class_id": 126,
+  "target_class": "animal",
+  "area_frac": 0.1209,
+  "bbox": [
+   179,
+   141,
+   429,
+   458
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001987",
+  "target_class_id": 56,
+  "target_class": "pool table",
+  "area_frac": 0.1829,
+  "bbox": [
+   31,
+   408,
+   511,
+   698
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000860",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.0413,
+  "bbox": [
+   68,
+   273,
+   288,
+   363
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000452",
+  "target_class_id": 95,
+  "target_class": "bannister",
+  "area_frac": 0.03,
+  "bbox": [
+   0,
+   162,
+   214,
+   219
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001651",
+  "target_class_id": 41,
+  "target_class": "box",
+  "area_frac": 0.1149,
+  "bbox": [
+   193,
+   0,
+   387,
+   199
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001430",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.1462,
+  "bbox": [
+   297,
+   205,
+   682,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000697",
+  "target_class_id": 23,
+  "target_class": "sofa",
+  "area_frac": 0.1052,
+  "bbox": [
+   0,
+   352,
+   238,
+   556
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001965",
+  "target_class_id": 24,
+  "target_class": "shelf",
+  "area_frac": 0.0701,
+  "bbox": [
+   192,
+   109,
+   302,
+   354
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000319",
+  "target_class_id": 18,
+  "target_class": "curtain",
+  "area_frac": 0.1305,
+  "bbox": [
+   289,
+   26,
+   448,
+   311
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000441",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.0262,
+  "bbox": [
+   96,
+   69,
+   156,
+   242
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001564",
+  "target_class_id": 28,
+  "target_class": "rug",
+  "area_frac": 0.1814,
+  "bbox": [
+   1,
+   158,
+   185,
+   254
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000690",
+  "target_class_id": 69,
+  "target_class": "bench",
+  "area_frac": 0.0644,
+  "bbox": [
+   8,
+   292,
+   309,
+   413
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000190",
+  "target_class_id": 25,
+  "target_class": "house",
+  "area_frac": 0.0622,
+  "bbox": [
+   106,
+   168,
+   328,
+   249
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000779",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.0441,
+  "bbox": [
+   2,
+   316,
+   109,
+   479
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000199",
+  "target_class_id": 123,
+  "target_class": "trade name",
+  "area_frac": 0.0414,
+  "bbox": [
+   138,
+   49,
+   331,
+   97
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000736",
+  "target_class_id": 43,
+  "target_class": "signboard",
+  "area_frac": 0.1584,
+  "bbox": [
+   313,
+   7,
+   498,
+   324
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000705",
+  "target_class_id": 75,
+  "target_class": "swivel chair",
+  "area_frac": 0.0646,
+  "bbox": [
+   148,
+   73,
+   249,
+   247
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000542",
+  "target_class_id": 27,
+  "target_class": "mirror",
+  "area_frac": 0.1245,
+  "bbox": [
+   1,
+   147,
+   395,
+   268
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000089",
+  "target_class_id": 58,
+  "target_class": "screen door",
+  "area_frac": 0.1561,
+  "bbox": [
+   80,
+   27,
+   159,
+   186
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001495",
+  "target_class_id": 14,
+  "target_class": "door",
+  "area_frac": 0.1362,
+  "bbox": [
+   548,
+   50,
+   681,
+   468
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001099",
+  "target_class_id": 65,
+  "target_class": "toilet",
+  "area_frac": 0.1898,
+  "bbox": [
+   127,
+   112,
+   242,
+   254
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000162",
+  "target_class_id": 14,
+  "target_class": "door",
+  "area_frac": 0.0753,
+  "bbox": [
+   75,
+   35,
+   121,
+   155
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001131",
+  "target_class_id": 18,
+  "target_class": "curtain",
+  "area_frac": 0.0361,
+  "bbox": [
+   491,
+   41,
+   560,
+   282
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001699",
+  "target_class_id": 18,
+  "target_class": "curtain",
+  "area_frac": 0.0855,
+  "bbox": [
+   251,
+   18,
+   426,
+   196
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001267",
+  "target_class_id": 15,
+  "target_class": "table",
+  "area_frac": 0.1665,
+  "bbox": [
+   21,
+   136,
+   254,
+   254
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001814",
+  "target_class_id": 72,
+  "target_class": "palm",
+  "area_frac": 0.0544,
+  "bbox": [
+   1,
+   38,
+   176,
+   204
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000741",
+  "target_class_id": 41,
+  "target_class": "box",
+  "area_frac": 0.2443,
+  "bbox": [
+   2,
+   9,
+   400,
+   379
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001183",
+  "target_class_id": 18,
+  "target_class": "curtain",
+  "area_frac": 0.113,
+  "bbox": [
+   0,
+   1,
+   191,
+   343
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000143",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.1481,
+  "bbox": [
+   151,
+   253,
+   520,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000094",
+  "target_class_id": 27,
+  "target_class": "mirror",
+  "area_frac": 0.1055,
+  "bbox": [
+   59,
+   132,
+   218,
+   406
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001355",
+  "target_class_id": 95,
+  "target_class": "bannister",
+  "area_frac": 0.0204,
+  "bbox": [
+   3,
+   597,
+   485,
+   637
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000467",
+  "target_class_id": 71,
+  "target_class": "stove",
+  "area_frac": 0.1416,
+  "bbox": [
+   73,
+   240,
+   315,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000593",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.0271,
+  "bbox": [
+   397,
+   265,
+   682,
+   373
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000164",
+  "target_class_id": 89,
+  "target_class": "television receiver",
+  "area_frac": 0.0751,
+  "bbox": [
+   444,
+   124,
+   614,
+   292
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001979",
+  "target_class_id": 126,
+  "target_class": "animal",
+  "area_frac": 0.0424,
+  "bbox": [
+   197,
+   255,
+   431,
+   362
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001775",
+  "target_class_id": 14,
+  "target_class": "door",
+  "area_frac": 0.0575,
+  "bbox": [
+   3,
+   87,
+   32,
+   249
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000929",
+  "target_class_id": 15,
+  "target_class": "table",
+  "area_frac": 0.0748,
+  "bbox": [
+   149,
+   343,
+   518,
+   448
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001302",
+  "target_class_id": 28,
+  "target_class": "rug",
+  "area_frac": 0.0791,
+  "bbox": [
+   224,
+   339,
+   588,
+   477
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001709",
+  "target_class_id": 108,
+  "target_class": "plaything",
+  "area_frac": 0.0656,
+  "bbox": [
+   95,
+   85,
+   268,
+   260
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000748",
+  "target_class_id": 18,
+  "target_class": "curtain",
+  "area_frac": 0.101,
+  "bbox": [
+   77,
+   52,
+   191,
+   157
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000334",
+  "target_class_id": 84,
+  "target_class": "tower",
+  "area_frac": 0.0796,
+  "bbox": [
+   135,
+   28,
+   176,
+   223
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000728",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.2457,
+  "bbox": [
+   110,
+   58,
+   416,
+   332
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000430",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.0628,
+  "bbox": [
+   2,
+   224,
+   190,
+   290
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001373",
+  "target_class_id": 77,
+  "target_class": "bar",
+  "area_frac": 0.2066,
+  "bbox": [
+   0,
+   201,
+   330,
+   460
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001438",
+  "target_class_id": 79,
+  "target_class": "hovel",
+  "area_frac": 0.2815,
+  "bbox": [
+   130,
+   89,
+   395,
+   263
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001400",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.2959,
+  "bbox": [
+   6,
+   32,
+   174,
+   242
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000147",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.2316,
+  "bbox": [
+   134,
+   242,
+   705,
+   511
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001301",
+  "target_class_id": 18,
+  "target_class": "curtain",
+  "area_frac": 0.14,
+  "bbox": [
+   5,
+   9,
+   244,
+   80
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001094",
+  "target_class_id": 27,
+  "target_class": "mirror",
+  "area_frac": 0.1742,
+  "bbox": [
+   26,
+   117,
+   295,
+   379
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001494",
+  "target_class_id": 107,
+  "target_class": "washer",
+  "area_frac": 0.1796,
+  "bbox": [
+   333,
+   99,
+   488,
+   347
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001995",
+  "target_class_id": 61,
+  "target_class": "bridge",
+  "area_frac": 0.0956,
+  "bbox": [
+   0,
+   215,
+   445,
+   386
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000947",
+  "target_class_id": 28,
+  "target_class": "rug",
+  "area_frac": 0.1782,
+  "bbox": [
+   94,
+   354,
+   650,
+   508
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000778",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.0363,
+  "bbox": [
+   95,
+   276,
+   258,
+   409
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001311",
+  "target_class_id": 99,
+  "target_class": "buffet",
+  "area_frac": 0.1338,
+  "bbox": [
+   199,
+   130,
+   582,
+   361
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001141",
+  "target_class_id": 18,
+  "target_class": "curtain",
+  "area_frac": 0.063,
+  "bbox": [
+   49,
+   55,
+   127,
+   176
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000450",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.1049,
+  "bbox": [
+   11,
+   66,
+   165,
+   124
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001403",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.0405,
+  "bbox": [
+   59,
+   46,
+   135,
+   155
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000665",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.1185,
+  "bbox": [
+   420,
+   133,
+   694,
+   393
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001727",
+  "target_class_id": 14,
+  "target_class": "door",
+  "area_frac": 0.0793,
+  "bbox": [
+   2,
+   1,
+   66,
+   407
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001574",
+  "target_class_id": 23,
+  "target_class": "sofa",
+  "area_frac": 0.0934,
+  "bbox": [
+   5,
+   39,
+   200,
+   275
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000115",
+  "target_class_id": 27,
+  "target_class": "mirror",
+  "area_frac": 0.1325,
+  "bbox": [
+   63,
+   0,
+   259,
+   185
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000470",
+  "target_class_id": 10,
+  "target_class": "cabinet",
+  "area_frac": 0.0765,
+  "bbox": [
+   40,
+   281,
+   285,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000647",
+  "target_class_id": 33,
+  "target_class": "desk",
+  "area_frac": 0.0935,
+  "bbox": [
+   81,
+   121,
+   219,
+   211
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000822",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.0274,
+  "bbox": [
+   273,
+   215,
+   346,
+   434
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000136",
+  "target_class_id": 10,
+  "target_class": "cabinet",
+  "area_frac": 0.1066,
+  "bbox": [
+   147,
+   84,
+   254,
+   193
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000433",
+  "target_class_id": 14,
+  "target_class": "door",
+  "area_frac": 0.1182,
+  "bbox": [
+   60,
+   0,
+   203,
+   381
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001162",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.114,
+  "bbox": [
+   56,
+   135,
+   223,
+   223
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001795",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.0569,
+  "bbox": [
+   0,
+   305,
+   392,
+   392
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001471",
+  "target_class_id": 10,
+  "target_class": "cabinet",
+  "area_frac": 0.0994,
+  "bbox": [
+   363,
+   36,
+   671,
+   193
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000645",
+  "target_class_id": 74,
+  "target_class": "computer",
+  "area_frac": 0.2019,
+  "bbox": [
+   84,
+   145,
+   385,
+   424
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000811",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.1128,
+  "bbox": [
+   153,
+   245,
+   463,
+   390
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001812",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.0315,
+  "bbox": [
+   357,
+   348,
+   590,
+   419
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001317",
+  "target_class_id": 15,
+  "target_class": "table",
+  "area_frac": 0.0961,
+  "bbox": [
+   81,
+   173,
+   255,
+   254
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000940",
+  "target_class_id": 14,
+  "target_class": "door",
+  "area_frac": 0.0741,
+  "bbox": [
+   566,
+   0,
+   695,
+   296
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000293",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.1466,
+  "bbox": [
+   2,
+   107,
+   151,
+   681
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001993",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.1632,
+  "bbox": [
+   46,
+   310,
+   468,
+   496
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000506",
+  "target_class_id": 23,
+  "target_class": "sofa",
+  "area_frac": 0.0965,
+  "bbox": [
+   1,
+   352,
+   376,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001526",
+  "target_class_id": 23,
+  "target_class": "sofa",
+  "area_frac": 0.1216,
+  "bbox": [
+   108,
+   285,
+   458,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001104",
+  "target_class_id": 37,
+  "target_class": "bathtub",
+  "area_frac": 0.0634,
+  "bbox": [
+   15,
+   141,
+   131,
+   188
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001530",
+  "target_class_id": 23,
+  "target_class": "sofa",
+  "area_frac": 0.1253,
+  "bbox": [
+   124,
+   153,
+   318,
+   239
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001198",
+  "target_class_id": 50,
+  "target_class": "refrigerator",
+  "area_frac": 0.164,
+  "bbox": [
+   496,
+   85,
+   681,
+   424
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000878",
+  "target_class_id": 112,
+  "target_class": "basket",
+  "area_frac": 0.0621,
+  "bbox": [
+   2,
+   229,
+   266,
+   328
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000818",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.0843,
+  "bbox": [
+   185,
+   338,
+   475,
+   489
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000742",
+  "target_class_id": 69,
+  "target_class": "bench",
+  "area_frac": 0.2469,
+  "bbox": [
+   0,
+   317,
+   510,
+   736
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001881",
+  "target_class_id": 69,
+  "target_class": "bench",
+  "area_frac": 0.0475,
+  "bbox": [
+   95,
+   126,
+   176,
+   189
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000284",
+  "target_class_id": 25,
+  "target_class": "house",
+  "area_frac": 0.1294,
+  "bbox": [
+   183,
+   120,
+   539,
+   325
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001011",
+  "target_class_id": 42,
+  "target_class": "column",
+  "area_frac": 0.0365,
+  "bbox": [
+   381,
+   226,
+   500,
+   511
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000187",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.1585,
+  "bbox": [
+   47,
+   135,
+   202,
+   253
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001548",
+  "target_class_id": 42,
+  "target_class": "column",
+  "area_frac": 0.0778,
+  "bbox": [
+   27,
+   0,
+   83,
+   372
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000097",
+  "target_class_id": 27,
+  "target_class": "mirror",
+  "area_frac": 0.1467,
+  "bbox": [
+   259,
+   143,
+   476,
+   469
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000225",
+  "target_class_id": 31,
+  "target_class": "seat",
+  "area_frac": 0.2688,
+  "bbox": [
+   1,
+   0,
+   330,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000314",
+  "target_class_id": 22,
+  "target_class": "painting",
+  "area_frac": 0.1066,
+  "bbox": [
+   16,
+   91,
+   198,
+   347
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001286",
+  "target_class_id": 69,
+  "target_class": "bench",
+  "area_frac": 0.1591,
+  "bbox": [
+   2,
+   363,
+   548,
+   433
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000328",
+  "target_class_id": 14,
+  "target_class": "door",
+  "area_frac": 0.0986,
+  "bbox": [
+   196,
+   75,
+   286,
+   458
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001222",
+  "target_class_id": 76,
+  "target_class": "boat",
+  "area_frac": 0.0256,
+  "bbox": [
+   1,
+   231,
+   110,
+   254
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000131",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.1752,
+  "bbox": [
+   0,
+   170,
+   165,
+   254
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000782",
+  "target_class_id": 123,
+  "target_class": "trade name",
+  "area_frac": 0.0298,
+  "bbox": [
+   225,
+   83,
+   464,
+   129
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000959",
+  "target_class_id": 22,
+  "target_class": "painting",
+  "area_frac": 0.0396,
+  "bbox": [
+   301,
+   104,
+   432,
+   215
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001084",
+  "target_class_id": 58,
+  "target_class": "screen door",
+  "area_frac": 0.2033,
+  "bbox": [
+   253,
+   1,
+   529,
+   378
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000515",
+  "target_class_id": 23,
+  "target_class": "sofa",
+  "area_frac": 0.1525,
+  "bbox": [
+   457,
+   273,
+   768,
+   511
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001134",
+  "target_class_id": 14,
+  "target_class": "door",
+  "area_frac": 0.0827,
+  "bbox": [
+   207,
+   30,
+   247,
+   179
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001763",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.0243,
+  "bbox": [
+   0,
+   272,
+   104,
+   291
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001826",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.0367,
+  "bbox": [
+   43,
+   224,
+   276,
+   299
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001477",
+  "target_class_id": 129,
+  "target_class": "dishwasher",
+  "area_frac": 0.0829,
+  "bbox": [
+   411,
+   183,
+   509,
+   339
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001397",
+  "target_class_id": 14,
+  "target_class": "door",
+  "area_frac": 0.1101,
+  "bbox": [
+   339,
+   24,
+   403,
+   574
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001100",
+  "target_class_id": 65,
+  "target_class": "toilet",
+  "area_frac": 0.1366,
+  "bbox": [
+   171,
+   266,
+   355,
+   632
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001538",
+  "target_class_id": 66,
+  "target_class": "flower",
+  "area_frac": 0.0359,
+  "bbox": [
+   206,
+   207,
+   340,
+   235
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001575",
+  "target_class_id": 92,
+  "target_class": "apparel",
+  "area_frac": 0.048,
+  "bbox": [
+   56,
+   196,
+   357,
+   301
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001313",
+  "target_class_id": 14,
+  "target_class": "door",
+  "area_frac": 0.0941,
+  "bbox": [
+   188,
+   84,
+   243,
+   212
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001999",
+  "target_class_id": 113,
+  "target_class": "waterfall",
+  "area_frac": 0.2866,
+  "bbox": [
+   71,
+   21,
+   208,
+   255
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000891",
+  "target_class_id": 72,
+  "target_class": "palm",
+  "area_frac": 0.1342,
+  "bbox": [
+   401,
+   66,
+   635,
+   509
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000324",
+  "target_class_id": 49,
+  "target_class": "fireplace",
+  "area_frac": 0.1389,
+  "bbox": [
+   318,
+   41,
+   681,
+   285
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000930",
+  "target_class_id": 51,
+  "target_class": "grandstand",
+  "area_frac": 0.2223,
+  "bbox": [
+   0,
+   42,
+   642,
+   257
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001479",
+  "target_class_id": 10,
+  "target_class": "cabinet",
+  "area_frac": 0.1305,
+  "bbox": [
+   10,
+   170,
+   187,
+   254
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001794",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.1091,
+  "bbox": [
+   1,
+   265,
+   369,
+   399
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001474",
+  "target_class_id": 50,
+  "target_class": "refrigerator",
+  "area_frac": 0.1078,
+  "bbox": [
+   643,
+   87,
+   767,
+   501
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001026",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.0573,
+  "bbox": [
+   1,
+   150,
+   193,
+   401
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001040",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.2035,
+  "bbox": [
+   190,
+   132,
+   573,
+   511
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000218",
+  "target_class_id": 86,
+  "target_class": "awning",
+  "area_frac": 0.2868,
+  "bbox": [
+   5,
+   21,
+   482,
+   342
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001281",
+  "target_class_id": 82,
+  "target_class": "light",
+  "area_frac": 0.0459,
+  "bbox": [
+   2,
+   13,
+   255,
+   26
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000612",
+  "target_class_id": 126,
+  "target_class": "animal",
+  "area_frac": 0.0332,
+  "bbox": [
+   36,
+   222,
+   204,
+   310
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001724",
+  "target_class_id": 24,
+  "target_class": "shelf",
+  "area_frac": 0.0817,
+  "bbox": [
+   171,
+   19,
+   278,
+   172
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001309",
+  "target_class_id": 28,
+  "target_class": "rug",
+  "area_frac": 0.1057,
+  "bbox": [
+   317,
+   330,
+   582,
+   509
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001790",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.0902,
+  "bbox": [
+   521,
+   252,
+   681,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001830",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.035,
+  "bbox": [
+   176,
+   301,
+   360,
+   398
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001562",
+  "target_class_id": 42,
+  "target_class": "column",
+  "area_frac": 0.0816,
+  "bbox": [
+   57,
+   91,
+   187,
+   264
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000331",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.2938,
+  "bbox": [
+   0,
+   270,
+   642,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001105",
+  "target_class_id": 37,
+  "target_class": "bathtub",
+  "area_frac": 0.1527,
+  "bbox": [
+   1,
+   421,
+   286,
+   681
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001595",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.0666,
+  "bbox": [
+   42,
+   324,
+   323,
+   447
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001087",
+  "target_class_id": 70,
+  "target_class": "countertop",
+  "area_frac": 0.0212,
+  "bbox": [
+   1,
+   142,
+   190,
+   161
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001227",
+  "target_class_id": 25,
+  "target_class": "house",
+  "area_frac": 0.1496,
+  "bbox": [
+   35,
+   14,
+   485,
+   222
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000040",
+  "target_class_id": 19,
+  "target_class": "chair",
+  "area_frac": 0.051,
+  "bbox": [
+   55,
+   404,
+   274,
+   625
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000230",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.1298,
+  "bbox": [
+   8,
+   96,
+   198,
+   249
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001704",
+  "target_class_id": 110,
+  "target_class": "stool",
+  "area_frac": 0.0503,
+  "bbox": [
+   563,
+   282,
+   777,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001941",
+  "target_class_id": 69,
+  "target_class": "bench",
+  "area_frac": 0.1058,
+  "bbox": [
+   37,
+   86,
+   220,
+   181
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000630",
+  "target_class_id": 31,
+  "target_class": "seat",
+  "area_frac": 0.1394,
+  "bbox": [
+   0,
+   91,
+   114,
+   208
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000491",
+  "target_class_id": 25,
+  "target_class": "house",
+  "area_frac": 0.0556,
+  "bbox": [
+   44,
+   99,
+   201,
+   186
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000119",
+  "target_class_id": 35,
+  "target_class": "wardrobe",
+  "area_frac": 0.2152,
+  "bbox": [
+   0,
+   16,
+   156,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000494",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.0517,
+  "bbox": [
+   131,
+   206,
+   262,
+   298
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001933",
+  "target_class_id": 86,
+  "target_class": "awning",
+  "area_frac": 0.0523,
+  "bbox": [
+   1,
+   1,
+   415,
+   78
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000176",
+  "target_class_id": 15,
+  "target_class": "table",
+  "area_frac": 0.0648,
+  "bbox": [
+   528,
+   287,
+   742,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000996",
+  "target_class_id": 80,
+  "target_class": "bus",
+  "area_frac": 0.064,
+  "bbox": [
+   0,
+   308,
+   281,
+   394
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001672",
+  "target_class_id": 120,
+  "target_class": "food",
+  "area_frac": 0.0588,
+  "bbox": [
+   79,
+   66,
+   200,
+   106
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000142",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.239,
+  "bbox": [
+   22,
+   143,
+   212,
+   254
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001091",
+  "target_class_id": 10,
+  "target_class": "cabinet",
+  "area_frac": 0.1765,
+  "bbox": [
+   1,
+   458,
+   284,
+   728
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001569",
+  "target_class_id": 43,
+  "target_class": "signboard",
+  "area_frac": 0.0336,
+  "bbox": [
+   127,
+   83,
+   203,
+   460
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000258",
+  "target_class_id": 10,
+  "target_class": "cabinet",
+  "area_frac": 0.0438,
+  "bbox": [
+   0,
+   355,
+   139,
+   486
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001126",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.2088,
+  "bbox": [
+   165,
+   227,
+   622,
+   511
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001853",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.0421,
+  "bbox": [
+   14,
+   307,
+   264,
+   389
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001081",
+  "target_class_id": 27,
+  "target_class": "mirror",
+  "area_frac": 0.193,
+  "bbox": [
+   234,
+   1,
+   542,
+   242
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001243",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.1014,
+  "bbox": [
+   236,
+   284,
+   526,
+   502
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000867",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.0215,
+  "bbox": [
+   28,
+   129,
+   94,
+   158
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000434",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.2863,
+  "bbox": [
+   33,
+   118,
+   533,
+   458
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001547",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.1041,
+  "bbox": [
+   569,
+   168,
+   754,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001939",
+  "target_class_id": 35,
+  "target_class": "wardrobe",
+  "area_frac": 0.1922,
+  "bbox": [
+   28,
+   0,
+   491,
+   177
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001413",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.0501,
+  "bbox": [
+   135,
+   118,
+   199,
+   201
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001461",
+  "target_class_id": 10,
+  "target_class": "cabinet",
+  "area_frac": 0.2325,
+  "bbox": [
+   160,
+   19,
+   766,
+   198
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000639",
+  "target_class_id": 117,
+  "target_class": "cradle",
+  "area_frac": 0.1767,
+  "bbox": [
+   156,
+   87,
+   499,
+   401
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001376",
+  "target_class_id": 19,
+  "target_class": "chair",
+  "area_frac": 0.0356,
+  "bbox": [
+   612,
+   275,
+   681,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000898",
+  "target_class_id": 10,
+  "target_class": "cabinet",
+  "area_frac": 0.2074,
+  "bbox": [
+   141,
+   15,
+   247,
+   157
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000925",
+  "target_class_id": 31,
+  "target_class": "seat",
+  "area_frac": 0.1404,
+  "bbox": [
+   59,
+   273,
+   254,
+   373
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000508",
+  "target_class_id": 23,
+  "target_class": "sofa",
+  "area_frac": 0.2014,
+  "bbox": [
+   11,
+   47,
+   245,
+   159
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000461",
+  "target_class_id": 19,
+  "target_class": "chair",
+  "area_frac": 0.1363,
+  "bbox": [
+   346,
+   226,
+   676,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000132",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.1069,
+  "bbox": [
+   45,
+   169,
+   341,
+   444
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000044",
+  "target_class_id": 42,
+  "target_class": "column",
+  "area_frac": 0.0745,
+  "bbox": [
+   22,
+   4,
+   99,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001135",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.2306,
+  "bbox": [
+   58,
+   63,
+   371,
+   379
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000472",
+  "target_class_id": 50,
+  "target_class": "refrigerator",
+  "area_frac": 0.0775,
+  "bbox": [
+   193,
+   33,
+   305,
+   316
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001968",
+  "target_class_id": 28,
+  "target_class": "rug",
+  "area_frac": 0.0966,
+  "bbox": [
+   236,
+   335,
+   579,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000146",
+  "target_class_id": 30,
+  "target_class": "armchair",
+  "area_frac": 0.0357,
+  "bbox": [
+   65,
+   259,
+   228,
+   396
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001450",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.0347,
+  "bbox": [
+   119,
+   144,
+   167,
+   273
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000121",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.1396,
+  "bbox": [
+   378,
+   253,
+   766,
+   505
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000469",
+  "target_class_id": 10,
+  "target_class": "cabinet",
+  "area_frac": 0.1157,
+  "bbox": [
+   301,
+   5,
+   512,
+   274
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000139",
+  "target_class_id": 28,
+  "target_class": "rug",
+  "area_frac": 0.1385,
+  "bbox": [
+   62,
+   347,
+   718,
+   491
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000065",
+  "target_class_id": 14,
+  "target_class": "door",
+  "area_frac": 0.0356,
+  "bbox": [
+   428,
+   1,
+   467,
+   467
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001713",
+  "target_class_id": 56,
+  "target_class": "pool table",
+  "area_frac": 0.2368,
+  "bbox": [
+   111,
+   135,
+   431,
+   298
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001053",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.1038,
+  "bbox": [
+   87,
+   107,
+   317,
+   165
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000488",
+  "target_class_id": 10,
+  "target_class": "cabinet",
+  "area_frac": 0.2051,
+  "bbox": [
+   0,
+   160,
+   209,
+   254
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001371",
+  "target_class_id": 71,
+  "target_class": "stove",
+  "area_frac": 0.235,
+  "bbox": [
+   186,
+   69,
+   305,
+   228
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000439",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.0498,
+  "bbox": [
+   44,
+   116,
+   143,
+   425
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000271",
+  "target_class_id": 15,
+  "target_class": "table",
+  "area_frac": 0.1082,
+  "bbox": [
+   49,
+   127,
+   254,
+   187
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001482",
+  "target_class_id": 10,
+  "target_class": "cabinet",
+  "area_frac": 0.1096,
+  "bbox": [
+   0,
+   25,
+   102,
+   103
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001170",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.2682,
+  "bbox": [
+   1,
+   264,
+   594,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001181",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.1284,
+  "bbox": [
+   253,
+   222,
+   642,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000969",
+  "target_class_id": 49,
+  "target_class": "fireplace",
+  "area_frac": 0.1932,
+  "bbox": [
+   1,
+   1,
+   277,
+   362
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001607",
+  "target_class_id": 18,
+  "target_class": "curtain",
+  "area_frac": 0.1317,
+  "bbox": [
+   185,
+   14,
+   447,
+   102
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001654",
+  "target_class_id": 62,
+  "target_class": "bookcase",
+  "area_frac": 0.0724,
+  "bbox": [
+   0,
+   193,
+   75,
+   507
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000834",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.0572,
+  "bbox": [
+   314,
+   206,
+   682,
+   286
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001947",
+  "target_class_id": 14,
+  "target_class": "door",
+  "area_frac": 0.1826,
+  "bbox": [
+   1,
+   92,
+   224,
+   511
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000883",
+  "target_class_id": 19,
+  "target_class": "chair",
+  "area_frac": 0.1402,
+  "bbox": [
+   57,
+   179,
+   437,
+   378
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000726",
+  "target_class_id": 45,
+  "target_class": "counter",
+  "area_frac": 0.1828,
+  "bbox": [
+   113,
+   109,
+   329,
+   253
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000842",
+  "target_class_id": 102,
+  "target_class": "van",
+  "area_frac": 0.0205,
+  "bbox": [
+   623,
+   276,
+   682,
+   457
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001890",
+  "target_class_id": 84,
+  "target_class": "tower",
+  "area_frac": 0.295,
+  "bbox": [
+   80,
+   32,
+   511,
+   944
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000111",
+  "target_class_id": 41,
+  "target_class": "box",
+  "area_frac": 0.0845,
+  "bbox": [
+   293,
+   355,
+   722,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001380",
+  "target_class_id": 116,
+  "target_class": "minibike",
+  "area_frac": 0.1237,
+  "bbox": [
+   163,
+   237,
+   409,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001339",
+  "target_class_id": 24,
+  "target_class": "shelf",
+  "area_frac": 0.1013,
+  "bbox": [
+   14,
+   68,
+   74,
+   198
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001324",
+  "target_class_id": 99,
+  "target_class": "buffet",
+  "area_frac": 0.1736,
+  "bbox": [
+   190,
+   16,
+   288,
+   216
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000125",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.1116,
+  "bbox": [
+   76,
+   333,
+   547,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000825",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.1477,
+  "bbox": [
+   292,
+   206,
+   676,
+   400
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000695",
+  "target_class_id": 43,
+  "target_class": "signboard",
+  "area_frac": 0.0432,
+  "bbox": [
+   373,
+   312,
+   494,
+   415
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001640",
+  "target_class_id": 117,
+  "target_class": "cradle",
+  "area_frac": 0.1429,
+  "bbox": [
+   137,
+   114,
+   254,
+   245
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000510",
+  "target_class_id": 28,
+  "target_class": "rug",
+  "area_frac": 0.0968,
+  "bbox": [
+   280,
+   333,
+   767,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001937",
+  "target_class_id": 37,
+  "target_class": "bathtub",
+  "area_frac": 0.2645,
+  "bbox": [
+   0,
+   409,
+   508,
+   679
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000919",
+  "target_class_id": 113,
+  "target_class": "waterfall",
+  "area_frac": 0.0325,
+  "bbox": [
+   307,
+   0,
+   362,
+   298
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000376",
+  "target_class_id": 23,
+  "target_class": "sofa",
+  "area_frac": 0.0223,
+  "bbox": [
+   534,
+   300,
+   650,
+   414
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001702",
+  "target_class_id": 126,
+  "target_class": "animal",
+  "area_frac": 0.0613,
+  "bbox": [
+   297,
+   220,
+   617,
+   362
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000512",
+  "target_class_id": 18,
+  "target_class": "curtain",
+  "area_frac": 0.0415,
+  "bbox": [
+   0,
+   101,
+   191,
+   270
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000155",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.1495,
+  "bbox": [
+   30,
+   185,
+   336,
+   252
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000908",
+  "target_class_id": 33,
+  "target_class": "desk",
+  "area_frac": 0.0944,
+  "bbox": [
+   283,
+   266,
+   556,
+   442
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001128",
+  "target_class_id": 63,
+  "target_class": "blind",
+  "area_frac": 0.1102,
+  "bbox": [
+   1,
+   0,
+   230,
+   197
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000104",
+  "target_class_id": 14,
+  "target_class": "door",
+  "area_frac": 0.1349,
+  "bbox": [
+   0,
+   86,
+   262,
+   720
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001336",
+  "target_class_id": 51,
+  "target_class": "grandstand",
+  "area_frac": 0.1186,
+  "bbox": [
+   0,
+   22,
+   603,
+   148
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001108",
+  "target_class_id": 58,
+  "target_class": "screen door",
+  "area_frac": 0.2266,
+  "bbox": [
+   233,
+   44,
+   383,
+   472
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000031",
+  "target_class_id": 90,
+  "target_class": "airplane",
+  "area_frac": 0.0238,
+  "bbox": [
+   269,
+   363,
+   640,
+   414
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001981",
+  "target_class_id": 126,
+  "target_class": "animal",
+  "area_frac": 0.1796,
+  "bbox": [
+   177,
+   52,
+   414,
+   346
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001544",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.0857,
+  "bbox": [
+   273,
+   195,
+   616,
+   477
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000485",
+  "target_class_id": 73,
+  "target_class": "kitchen island",
+  "area_frac": 0.169,
+  "bbox": [
+   91,
+   188,
+   609,
+   437
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000438",
+  "target_class_id": 25,
+  "target_class": "house",
+  "area_frac": 0.1881,
+  "bbox": [
+   184,
+   22,
+   426,
+   251
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001869",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.0927,
+  "bbox": [
+   89,
+   161,
+   255,
+   221
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000777",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.05,
+  "bbox": [
+   517,
+   242,
+   681,
+   367
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000005",
+  "target_class_id": 31,
+  "target_class": "seat",
+  "area_frac": 0.228,
+  "bbox": [
+   0,
+   119,
+   187,
+   298
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000800",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.0423,
+  "bbox": [
+   1,
+   253,
+   106,
+   511
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000544",
+  "target_class_id": 42,
+  "target_class": "column",
+  "area_frac": 0.0837,
+  "bbox": [
+   207,
+   155,
+   355,
+   406
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001606",
+  "target_class_id": 22,
+  "target_class": "painting",
+  "area_frac": 0.0959,
+  "bbox": [
+   83,
+   20,
+   147,
+   128
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001608",
+  "target_class_id": 18,
+  "target_class": "curtain",
+  "area_frac": 0.1866,
+  "bbox": [
+   0,
+   16,
+   390,
+   257
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000932",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.2911,
+  "bbox": [
+   0,
+   185,
+   636,
+   509
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000585",
+  "target_class_id": 127,
+  "target_class": "bicycle",
+  "area_frac": 0.0805,
+  "bbox": [
+   443,
+   294,
+   681,
+   504
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001741",
+  "target_class_id": 69,
+  "target_class": "bench",
+  "area_frac": 0.1545,
+  "bbox": [
+   71,
+   306,
+   331,
+   498
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001427",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.0295,
+  "bbox": [
+   28,
+   66,
+   109,
+   104
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001497",
+  "target_class_id": 130,
+  "target_class": "screen",
+  "area_frac": 0.0837,
+  "bbox": [
+   370,
+   12,
+   612,
+   140
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001605",
+  "target_class_id": 140,
+  "target_class": "pier",
+  "area_frac": 0.0554,
+  "bbox": [
+   279,
+   347,
+   482,
+   475
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001139",
+  "target_class_id": 14,
+  "target_class": "door",
+  "area_frac": 0.1909,
+  "bbox": [
+   293,
+   81,
+   528,
+   406
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001356",
+  "target_class_id": 61,
+  "target_class": "bridge",
+  "area_frac": 0.0552,
+  "bbox": [
+   14,
+   226,
+   180,
+   254
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001472",
+  "target_class_id": 10,
+  "target_class": "cabinet",
+  "area_frac": 0.2397,
+  "bbox": [
+   140,
+   1,
+   667,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000318",
+  "target_class_id": 15,
+  "target_class": "table",
+  "area_frac": 0.069,
+  "bbox": [
+   353,
+   337,
+   741,
+   508
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000120",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.2513,
+  "bbox": [
+   38,
+   166,
+   681,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001187",
+  "target_class_id": 127,
+  "target_class": "bicycle",
+  "area_frac": 0.0296,
+  "bbox": [
+   167,
+   123,
+   292,
+   221
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001507",
+  "target_class_id": 18,
+  "target_class": "curtain",
+  "area_frac": 0.1166,
+  "bbox": [
+   60,
+   12,
+   127,
+   191
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001111",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.1087,
+  "bbox": [
+   111,
+   93,
+   244,
+   283
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001532",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.0478,
+  "bbox": [
+   341,
+   86,
+   502,
+   326
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000643",
+  "target_class_id": 25,
+  "target_class": "house",
+  "area_frac": 0.0677,
+  "bbox": [
+   0,
+   107,
+   95,
+   169
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000118",
+  "target_class_id": 10,
+  "target_class": "cabinet",
+  "area_frac": 0.1178,
+  "bbox": [
+   504,
+   146,
+   721,
+   386
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000103",
+  "target_class_id": 37,
+  "target_class": "bathtub",
+  "area_frac": 0.2299,
+  "bbox": [
+   1,
+   135,
+   285,
+   511
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001197",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.0282,
+  "bbox": [
+   139,
+   159,
+   246,
+   354
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001088",
+  "target_class_id": 47,
+  "target_class": "sink",
+  "area_frac": 0.131,
+  "bbox": [
+   55,
+   137,
+   171,
+   259
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000323",
+  "target_class_id": 19,
+  "target_class": "chair",
+  "area_frac": 0.0624,
+  "bbox": [
+   292,
+   296,
+   496,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000117",
+  "target_class_id": 14,
+  "target_class": "door",
+  "area_frac": 0.1741,
+  "bbox": [
+   20,
+   202,
+   313,
+   431
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001041",
+  "target_class_id": 42,
+  "target_class": "column",
+  "area_frac": 0.0927,
+  "bbox": [
+   370,
+   45,
+   430,
+   597
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000165",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.2225,
+  "bbox": [
+   0,
+   314,
+   461,
+   506
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000141",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.1675,
+  "bbox": [
+   235,
+   208,
+   684,
+   493
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001219",
+  "target_class_id": 19,
+  "target_class": "chair",
+  "area_frac": 0.0659,
+  "bbox": [
+   46,
+   338,
+   430,
+   511
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000140",
+  "target_class_id": 44,
+  "target_class": "chest of drawers",
+  "area_frac": 0.1891,
+  "bbox": [
+   2,
+   235,
+   336,
+   478
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001383",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.0386,
+  "bbox": [
+   620,
+   247,
+   682,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000482",
+  "target_class_id": 10,
+  "target_class": "cabinet",
+  "area_frac": 0.1899,
+  "bbox": [
+   0,
+   153,
+   149,
+   254
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000827",
+  "target_class_id": 72,
+  "target_class": "palm",
+  "area_frac": 0.03,
+  "bbox": [
+   379,
+   78,
+   544,
+   268
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000246",
+  "target_class_id": 44,
+  "target_class": "chest of drawers",
+  "area_frac": 0.0899,
+  "bbox": [
+   3,
+   149,
+   208,
+   443
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001167",
+  "target_class_id": 35,
+  "target_class": "wardrobe",
+  "area_frac": 0.2509,
+  "bbox": [
+   152,
+   18,
+   387,
+   470
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000505",
+  "target_class_id": 28,
+  "target_class": "rug",
+  "area_frac": 0.1232,
+  "bbox": [
+   1,
+   159,
+   681,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001186",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.2848,
+  "bbox": [
+   2,
+   251,
+   408,
+   506
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001218",
+  "target_class_id": 79,
+  "target_class": "hovel",
+  "area_frac": 0.2263,
+  "bbox": [
+   77,
+   39,
+   278,
+   149
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000082",
+  "target_class_id": 37,
+  "target_class": "bathtub",
+  "area_frac": 0.172,
+  "bbox": [
+   123,
+   112,
+   241,
+   253
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001269",
+  "target_class_id": 15,
+  "target_class": "table",
+  "area_frac": 0.2201,
+  "bbox": [
+   21,
+   82,
+   254,
+   155
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000168",
+  "target_class_id": 15,
+  "target_class": "table",
+  "area_frac": 0.1079,
+  "bbox": [
+   0,
+   265,
+   230,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000859",
+  "target_class_id": 88,
+  "target_class": "booth",
+  "area_frac": 0.0337,
+  "bbox": [
+   422,
+   296,
+   564,
+   402
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001347",
+  "target_class_id": 19,
+  "target_class": "chair",
+  "area_frac": 0.0271,
+  "bbox": [
+   1,
+   263,
+   90,
+   507
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001842",
+  "target_class_id": 43,
+  "target_class": "signboard",
+  "area_frac": 0.0241,
+  "bbox": [
+   45,
+   160,
+   106,
+   505
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001158",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.2283,
+  "bbox": [
+   2,
+   151,
+   395,
+   374
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000648",
+  "target_class_id": 33,
+  "target_class": "desk",
+  "area_frac": 0.1132,
+  "bbox": [
+   10,
+   105,
+   157,
+   246
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000535",
+  "target_class_id": 85,
+  "target_class": "chandelier",
+  "area_frac": 0.0311,
+  "bbox": [
+   348,
+   1,
+   484,
+   143
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000644",
+  "target_class_id": 19,
+  "target_class": "chair",
+  "area_frac": 0.119,
+  "bbox": [
+   304,
+   314,
+   580,
+   511
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000489",
+  "target_class_id": 10,
+  "target_class": "cabinet",
+  "area_frac": 0.0257,
+  "bbox": [
+   97,
+   56,
+   132,
+   111
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001633",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.1382,
+  "bbox": [
+   158,
+   83,
+   381,
+   205
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000269",
+  "target_class_id": 62,
+  "target_class": "bookcase",
+  "area_frac": 0.2519,
+  "bbox": [
+   1,
+   16,
+   255,
+   149
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001322",
+  "target_class_id": 18,
+  "target_class": "curtain",
+  "area_frac": 0.1023,
+  "bbox": [
+   535,
+   72,
+   665,
+   460
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000937",
+  "target_class_id": 27,
+  "target_class": "mirror",
+  "area_frac": 0.2199,
+  "bbox": [
+   271,
+   1,
+   510,
+   334
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001540",
+  "target_class_id": 120,
+  "target_class": "food",
+  "area_frac": 0.1472,
+  "bbox": [
+   51,
+   59,
+   224,
+   223
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000149",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.218,
+  "bbox": [
+   163,
+   341,
+   681,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000939",
+  "target_class_id": 15,
+  "target_class": "table",
+  "area_frac": 0.0394,
+  "bbox": [
+   38,
+   331,
+   177,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001273",
+  "target_class_id": 15,
+  "target_class": "table",
+  "area_frac": 0.0976,
+  "bbox": [
+   214,
+   260,
+   681,
+   482
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001154",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.1629,
+  "bbox": [
+   206,
+   150,
+   577,
+   458
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000151",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.1809,
+  "bbox": [
+   193,
+   251,
+   603,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001102",
+  "target_class_id": 37,
+  "target_class": "bathtub",
+  "area_frac": 0.1793,
+  "bbox": [
+   103,
+   347,
+   471,
+   585
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001037",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.1361,
+  "bbox": [
+   61,
+   111,
+   265,
+   491
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000272",
+  "target_class_id": 15,
+  "target_class": "table",
+  "area_frac": 0.0873,
+  "bbox": [
+   33,
+   415,
+   423,
+   669
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000715",
+  "target_class_id": 56,
+  "target_class": "pool table",
+  "area_frac": 0.1802,
+  "bbox": [
+   126,
+   296,
+   545,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001598",
+  "target_class_id": 14,
+  "target_class": "door",
+  "area_frac": 0.146,
+  "bbox": [
+   558,
+   97,
+   724,
+   476
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000501",
+  "target_class_id": 25,
+  "target_class": "house",
+  "area_frac": 0.0711,
+  "bbox": [
+   70,
+   149,
+   258,
+   321
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000757",
+  "target_class_id": 84,
+  "target_class": "tower",
+  "area_frac": 0.0838,
+  "bbox": [
+   137,
+   1,
+   185,
+   174
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001728",
+  "target_class_id": 43,
+  "target_class": "signboard",
+  "area_frac": 0.0292,
+  "bbox": [
+   191,
+   132,
+   475,
+   190
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000620",
+  "target_class_id": 121,
+  "target_class": "step",
+  "area_frac": 0.0612,
+  "bbox": [
+   0,
+   342,
+   220,
+   465
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001136",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.1297,
+  "bbox": [
+   268,
+   209,
+   648,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001359",
+  "target_class_id": 55,
+  "target_class": "case",
+  "area_frac": 0.1068,
+  "bbox": [
+   121,
+   123,
+   252,
+   181
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000213",
+  "target_class_id": 102,
+  "target_class": "van",
+  "area_frac": 0.0911,
+  "bbox": [
+   33,
+   201,
+   179,
+   255
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000276",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.0384,
+  "bbox": [
+   193,
+   274,
+   303,
+   391
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000237",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.1718,
+  "bbox": [
+   146,
+   54,
+   331,
+   744
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000220",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.0425,
+  "bbox": [
+   73,
+   141,
+   122,
+   250
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001521",
+  "target_class_id": 49,
+  "target_class": "fireplace",
+  "area_frac": 0.0452,
+  "bbox": [
+   323,
+   222,
+   485,
+   339
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001954",
+  "target_class_id": 80,
+  "target_class": "bus",
+  "area_frac": 0.048,
+  "bbox": [
+   131,
+   73,
+   225,
+   114
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000578",
+  "target_class_id": 22,
+  "target_class": "painting",
+  "area_frac": 0.0325,
+  "bbox": [
+   438,
+   389,
+   510,
+   572
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001239",
+  "target_class_id": 25,
+  "target_class": "house",
+  "area_frac": 0.2513,
+  "bbox": [
+   30,
+   102,
+   415,
+   300
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000432",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.1283,
+  "bbox": [
+   135,
+   154,
+   348,
+   298
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001470",
+  "target_class_id": 10,
+  "target_class": "cabinet",
+  "area_frac": 0.1321,
+  "bbox": [
+   284,
+   1,
+   632,
+   157
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000703",
+  "target_class_id": 126,
+  "target_class": "animal",
+  "area_frac": 0.149,
+  "bbox": [
+   208,
+   96,
+   538,
+   344
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000417",
+  "target_class_id": 61,
+  "target_class": "bridge",
+  "area_frac": 0.0229,
+  "bbox": [
+   119,
+   113,
+   255,
+   127
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001408",
+  "target_class_id": 61,
+  "target_class": "bridge",
+  "area_frac": 0.0248,
+  "bbox": [
+   2,
+   133,
+   255,
+   152
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001036",
+  "target_class_id": 24,
+  "target_class": "shelf",
+  "area_frac": 0.0846,
+  "bbox": [
+   250,
+   78,
+   563,
+   318
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001770",
+  "target_class_id": 126,
+  "target_class": "animal",
+  "area_frac": 0.1279,
+  "bbox": [
+   44,
+   95,
+   281,
+   313
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000105",
+  "target_class_id": 10,
+  "target_class": "cabinet",
+  "area_frac": 0.2338,
+  "bbox": [
+   88,
+   306,
+   516,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001949",
+  "target_class_id": 99,
+  "target_class": "buffet",
+  "area_frac": 0.1259,
+  "bbox": [
+   86,
+   69,
+   278,
+   475
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001300",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.0772,
+  "bbox": [
+   459,
+   289,
+   632,
+   509
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000091",
+  "target_class_id": 65,
+  "target_class": "toilet",
+  "area_frac": 0.0668,
+  "bbox": [
+   149,
+   463,
+   278,
+   769
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000268",
+  "target_class_id": 15,
+  "target_class": "table",
+  "area_frac": 0.1932,
+  "bbox": [
+   0,
+   254,
+   434,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001305",
+  "target_class_id": 15,
+  "target_class": "table",
+  "area_frac": 0.1044,
+  "bbox": [
+   295,
+   200,
+   498,
+   309
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000537",
+  "target_class_id": 84,
+  "target_class": "tower",
+  "area_frac": 0.1697,
+  "bbox": [
+   76,
+   1,
+   140,
+   252
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001777",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.0211,
+  "bbox": [
+   388,
+   504,
+   469,
+   640
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001130",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.0817,
+  "bbox": [
+   95,
+   246,
+   421,
+   440
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001446",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.0483,
+  "bbox": [
+   77,
+   76,
+   372,
+   174
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000876",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.0385,
+  "bbox": [
+   283,
+   135,
+   380,
+   353
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001149",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.0623,
+  "bbox": [
+   232,
+   173,
+   451,
+   287
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001778",
+  "target_class_id": 83,
+  "target_class": "truck",
+  "area_frac": 0.0305,
+  "bbox": [
+   31,
+   235,
+   226,
+   315
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000306",
+  "target_class_id": 15,
+  "target_class": "table",
+  "area_frac": 0.0724,
+  "bbox": [
+   0,
+   374,
+   511,
+   509
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001118",
+  "target_class_id": 22,
+  "target_class": "painting",
+  "area_frac": 0.0608,
+  "bbox": [
+   141,
+   15,
+   294,
+   174
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000074",
+  "target_class_id": 14,
+  "target_class": "door",
+  "area_frac": 0.1545,
+  "bbox": [
+   38,
+   3,
+   153,
+   478
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001834",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.0549,
+  "bbox": [
+   1,
+   277,
+   129,
+   511
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001132",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.2822,
+  "bbox": [
+   12,
+   293,
+   591,
+   489
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000304",
+  "target_class_id": 10,
+  "target_class": "cabinet",
+  "area_frac": 0.223,
+  "bbox": [
+   24,
+   0,
+   671,
+   203
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000086",
+  "target_class_id": 18,
+  "target_class": "curtain",
+  "area_frac": 0.2738,
+  "bbox": [
+   160,
+   0,
+   292,
+   240
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000747",
+  "target_class_id": 15,
+  "target_class": "table",
+  "area_frac": 0.0502,
+  "bbox": [
+   68,
+   293,
+   319,
+   373
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000431",
+  "target_class_id": 18,
+  "target_class": "curtain",
+  "area_frac": 0.2378,
+  "bbox": [
+   139,
+   0,
+   309,
+   132
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001810",
+  "target_class_id": 43,
+  "target_class": "signboard",
+  "area_frac": 0.2827,
+  "bbox": [
+   137,
+   1,
+   511,
+   318
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001656",
+  "target_class_id": 14,
+  "target_class": "door",
+  "area_frac": 0.067,
+  "bbox": [
+   80,
+   104,
+   172,
+   378
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000211",
+  "target_class_id": 86,
+  "target_class": "awning",
+  "area_frac": 0.0271,
+  "bbox": [
+   2,
+   151,
+   100,
+   176
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000725",
+  "target_class_id": 45,
+  "target_class": "counter",
+  "area_frac": 0.2055,
+  "bbox": [
+   3,
+   192,
+   291,
+   294
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001147",
+  "target_class_id": 15,
+  "target_class": "table",
+  "area_frac": 0.2029,
+  "bbox": [
+   71,
+   335,
+   398,
+   660
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001272",
+  "target_class_id": 19,
+  "target_class": "chair",
+  "area_frac": 0.0847,
+  "bbox": [
+   96,
+   253,
+   320,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000317",
+  "target_class_id": 28,
+  "target_class": "rug",
+  "area_frac": 0.08,
+  "bbox": [
+   201,
+   550,
+   509,
+   704
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001645",
+  "target_class_id": 33,
+  "target_class": "desk",
+  "area_frac": 0.1696,
+  "bbox": [
+   0,
+   275,
+   653,
+   509
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000845",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.0331,
+  "bbox": [
+   261,
+   312,
+   460,
+   394
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000051",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.0331,
+  "bbox": [
+   474,
+   107,
+   635,
+   188
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000681",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.1119,
+  "bbox": [
+   84,
+   54,
+   259,
+   388
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001576",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.0523,
+  "bbox": [
+   0,
+   314,
+   285,
+   444
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000509",
+  "target_class_id": 28,
+  "target_class": "rug",
+  "area_frac": 0.1659,
+  "bbox": [
+   1,
+   349,
+   555,
+   511
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001807",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.0519,
+  "bbox": [
+   68,
+   300,
+   340,
+   400
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001959",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.2559,
+  "bbox": [
+   58,
+   122,
+   510,
+   469
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001971",
+  "target_class_id": 28,
+  "target_class": "rug",
+  "area_frac": 0.0992,
+  "bbox": [
+   175,
+   374,
+   634,
+   511
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000080",
+  "target_class_id": 18,
+  "target_class": "curtain",
+  "area_frac": 0.1109,
+  "bbox": [
+   51,
+   9,
+   105,
+   319
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000456",
+  "target_class_id": 10,
+  "target_class": "cabinet",
+  "area_frac": 0.0697,
+  "bbox": [
+   0,
+   180,
+   103,
+   336
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000943",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.1411,
+  "bbox": [
+   52,
+   1,
+   158,
+   214
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000717",
+  "target_class_id": 56,
+  "target_class": "pool table",
+  "area_frac": 0.262,
+  "bbox": [
+   27,
+   248,
+   547,
+   511
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001918",
+  "target_class_id": 113,
+  "target_class": "waterfall",
+  "area_frac": 0.1052,
+  "bbox": [
+   119,
+   44,
+   190,
+   238
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000457",
+  "target_class_id": 123,
+  "target_class": "trade name",
+  "area_frac": 0.0631,
+  "bbox": [
+   128,
+   5,
+   274,
+   50
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000049",
+  "target_class_id": 7,
+  "target_class": "bed",
+  "area_frac": 0.2565,
+  "bbox": [
+   81,
+   252,
+   681,
+   497
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001748",
+  "target_class_id": 123,
+  "target_class": "trade name",
+  "area_frac": 0.0459,
+  "bbox": [
+   7,
+   105,
+   183,
+   122
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000396",
+  "target_class_id": 27,
+  "target_class": "mirror",
+  "area_frac": 0.2157,
+  "bbox": [
+   2,
+   75,
+   500,
+   258
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000673",
+  "target_class_id": 30,
+  "target_class": "armchair",
+  "area_frac": 0.1095,
+  "bbox": [
+   73,
+   278,
+   345,
+   481
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001921",
+  "target_class_id": 23,
+  "target_class": "sofa",
+  "area_frac": 0.1119,
+  "bbox": [
+   0,
+   128,
+   142,
+   206
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000572",
+  "target_class_id": 12,
+  "target_class": "person",
+  "area_frac": 0.0211,
+  "bbox": [
+   387,
+   233,
+   505,
+   355
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000720",
+  "target_class_id": 104,
+  "target_class": "fountain",
+  "area_frac": 0.1885,
+  "bbox": [
+   101,
+   294,
+   651,
+   469
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001314",
+  "target_class_id": 15,
+  "target_class": "table",
+  "area_frac": 0.2213,
+  "bbox": [
+   3,
+   149,
+   221,
+   254
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000819",
+  "target_class_id": 138,
+  "target_class": "ashcan",
+  "area_frac": 0.0316,
+  "bbox": [
+   0,
+   510,
+   134,
+   648
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001663",
+  "target_class_id": 10,
+  "target_class": "cabinet",
+  "area_frac": 0.047,
+  "bbox": [
+   602,
+   25,
+   682,
+   238
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000679",
+  "target_class_id": 14,
+  "target_class": "door",
+  "area_frac": 0.057,
+  "bbox": [
+   324,
+   3,
+   430,
+   148
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000057",
+  "target_class_id": 105,
+  "target_class": "conveyer belt",
+  "area_frac": 0.1917,
+  "bbox": [
+   0,
+   248,
+   616,
+   509
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001846",
+  "target_class_id": 102,
+  "target_class": "van",
+  "area_frac": 0.0286,
+  "bbox": [
+   450,
+   250,
+   552,
+   389
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001578",
+  "target_class_id": 10,
+  "target_class": "cabinet",
+  "area_frac": 0.1807,
+  "bbox": [
+   21,
+   247,
+   299,
+   420
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001190",
+  "target_class_id": 25,
+  "target_class": "house",
+  "area_frac": 0.1926,
+  "bbox": [
+   196,
+   89,
+   588,
+   388
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000079",
+  "target_class_id": 27,
+  "target_class": "mirror",
+  "area_frac": 0.1446,
+  "bbox": [
+   2,
+   87,
+   291,
+   326
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000223",
+  "target_class_id": 24,
+  "target_class": "shelf",
+  "area_frac": 0.201,
+  "bbox": [
+   1,
+   2,
+   509,
+   680
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000890",
+  "target_class_id": 84,
+  "target_class": "tower",
+  "area_frac": 0.2327,
+  "bbox": [
+   91,
+   78,
+   385,
+   684
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000708",
+  "target_class_id": 36,
+  "target_class": "lamp",
+  "area_frac": 0.0467,
+  "bbox": [
+   309,
+   1,
+   373,
+   343
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001048",
+  "target_class_id": 28,
+  "target_class": "rug",
+  "area_frac": 0.0707,
+  "bbox": [
+   1,
+   333,
+   358,
+   460
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001822",
+  "target_class_id": 43,
+  "target_class": "signboard",
+  "area_frac": 0.0369,
+  "bbox": [
+   526,
+   0,
+   573,
+   462
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001694",
+  "target_class_id": 42,
+  "target_class": "column",
+  "area_frac": 0.0306,
+  "bbox": [
+   202,
+   156,
+   259,
+   270
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001664",
+  "target_class_id": 25,
+  "target_class": "house",
+  "area_frac": 0.1858,
+  "bbox": [
+   31,
+   48,
+   432,
+   205
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000522",
+  "target_class_id": 23,
+  "target_class": "sofa",
+  "area_frac": 0.0962,
+  "bbox": [
+   0,
+   261,
+   450,
+   443
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001614",
+  "target_class_id": 14,
+  "target_class": "door",
+  "area_frac": 0.0465,
+  "bbox": [
+   44,
+   48,
+   86,
+   139
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000004",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.0411,
+  "bbox": [
+   329,
+   313,
+   549,
+   420
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001065",
+  "target_class_id": 20,
+  "target_class": "car",
+  "area_frac": 0.0228,
+  "bbox": [
+   340,
+   184,
+   399,
+   233
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001103",
+  "target_class_id": 58,
+  "target_class": "screen door",
+  "area_frac": 0.0845,
+  "bbox": [
+   390,
+   0,
+   433,
+   501
+  ]
+ },
+ {
+  "image_id": "ADE_val_00001374",
+  "target_class_id": 19,
+  "target_class": "chair",
+  "area_frac": 0.0512,
+  "bbox": [
+   521,
+   258,
+   682,
+   510
+  ]
+ },
+ {
+  "image_id": "ADE_val_00000746",
+  "target_class_id": 41,
+  "target_class": "box",
+  "area_frac": 0.0506,
+  "bbox": [
+   46,
+   211,
+   171,
+   397
+  ]
+ }
+]
