@@ -18,6 +18,15 @@ from scipy import ndimage
 from transformers import AutoConfig
 
 from src.config import ADE_ROOT, DRIVE_DIR, OUTPUTS, MODEL_NAME
+from pathlib import Path
+### tmp
+# Project root
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+# ADE20K dataset
+# ADE_ROOT = PROJECT_ROOT / "data" / "ADEChallengeData2016"
+# OUTPUTS = PROJECT_ROOT / "outputs" 
+
 
 MIN_FRAC, MAX_FRAC = 0.02, 0.30   # target size as a fraction of the image
 MAX_EDGES_TOUCHED = 1             # reject blobs cut off on 2+ image edges
@@ -28,7 +37,7 @@ STUFF = ["wall", "building", "sky", "floor", "tree", "ceiling", "road", "grass",
          "river", "hill", "path", "stairs", "stairway", "runway", "land", "rock",
          "fence", "railing", "snow", "dirt track", "skyscraper", "window", "windowpane", "base"]
 
-MASK_DIR = f"{DRIVE_DIR}/target_masks"
+MASK_DIR = f"{DRIVE_DIR}/target_masks"      # OUTPUTS / "target_masks"
 
 
 def load_labels():
