@@ -10,7 +10,8 @@ from src.config import MODEL_NAME
 def index_files(root):
     imgs, masks = {}, {}
     for p in glob.glob(f"{root}/**/*.png", recursive=True):
-        name, parent = os.path.basename(p), os.path.basename(os.path.dirname(p))
+        name = os.path.splitext(os.path.basename(p))[0]   # file name without .png
+        parent = os.path.basename(os.path.dirname(p))
         if parent == "images":
             imgs[name] = p
         elif parent == "masks":
@@ -47,6 +48,7 @@ def main():
     args = ap.parse_args()
 
     df = pd.read_csv("outputs/abo_scenes.csv")
+    df["file"] = df.file.map(lambda f: os.path.splitext(f)[0])   # drop .png if present
     imgs, masks = index_files(args.root)
     missing = [f for f in df.file if f not in imgs or f not in masks]
     print(f"found {len(imgs)} images, {len(masks)} masks, {len(missing)} missing")
@@ -92,8 +94,8 @@ def main():
             "pixel_acc": ((pred == gt - 1) & lab).sum() / max(lab.sum(), 1),
         })
         if args.save_preds:
-            Image.fromarray(pred.astype(np.uint8)).save(f"{args.save_preds}/{r.file}")
-
+            Image.fromarray(pred.astype(np.uint8)).save(f"{args.save_preds}/{r.file}.png")
+            
     out = df.merge(pd.DataFrame(rows), on="file")
     path = f"outputs/pose_results_{args.model}.csv"
     out.to_csv(path, index=False)
