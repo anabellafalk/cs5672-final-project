@@ -24,7 +24,7 @@ import imageio
 import numpy as np
 from mathutils import Vector
 
-ABO = "/content/drive/MyDrive/cv_project/abo"
+ABO = os.environ.get("ABO_DIR", "/content/drive/MyDrive/cv_project/abo")
 ASSETS = f"{ABO}/assets"
 OUT = f"{ABO}/scenes"
 N_VIEWS = 5               # camera angles per object (every 72 degrees)
