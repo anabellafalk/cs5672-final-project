@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from src.nighttime.night_data import load_label_trainids, SEED, N_SAMPLES, DROPPED_TRAINIDS  # keep the same module as night
 
 # --- edit these ---
-ZIP_DIR  = os.path.expanduser("~/Downloads")          # where the two zips are
+ZIP_DIR  = os.path.expanduser("/Users/anabellafalk/cs5672/cs5672-final-project")          # where the two zips are
 IMG_ZIP  = f"{ZIP_DIR}/leftImg8bit_trainvaltest.zip"
 GT_ZIP   = f"{ZIP_DIR}/gtFine_trainvaltest.zip"
 RAW_DIR  = "data/cityscapes_raw"                       # extracted val only
