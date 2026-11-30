@@ -199,8 +199,8 @@ for idx in indices:
     lo, hi = move_to(target, 0.0, 0.0)
     size = float(max(hi - lo))
     center = np.array([0.0, 0.0, (hi[2] - lo[2]) / 2])
-    radius = max(size + 1.0, 1.8)               # camera distance from the object
-    half = radius + 1.3                          # room half-width: walls beyond the camera
+    radius = max(0.8 * size + 0.9, 1.6)               # camera distance from the object
+    half = radius + 0.8                          # room half-width: walls beyond the camera
 
     # Room
     floor_asset = rng.choice(assets["floors"])
