@@ -29,20 +29,195 @@ def load_instance_mask(path):
     return np.load(path)
 
 
-def overlay_mask(rgb, mask, alpha=0.45):
+def overlay_instances(
+    rgb,
+    target_mask,
+    instance_mask,
+    target_id,
+    occluder_id,
+    alpha=0.40,
+):
     """
-    Overlay target mask on RGB image.
+    Overlay the visible target in green and the selected
+    occluder in red on the original RGB image.
     """
     result = rgb.astype(np.float32).copy()
 
-    color = np.array([255, 0, 0], dtype=np.float32)
+    target_pixels = target_mask > 0
+    occluder_pixels = instance_mask == occluder_id
 
-    result[mask > 0] = (
-        (1 - alpha) * result[mask > 0]
-        + alpha * color
+    target_color = np.array(
+        [0, 255, 0], dtype=np.float32
+    )
+
+    occluder_color = np.array(
+        [255, 0, 0], dtype=np.float32
+    )
+
+    result[target_pixels] = (
+        (1 - alpha) * result[target_pixels]
+        + alpha * target_color
+    )
+
+    result[occluder_pixels] = (
+        (1 - alpha) * result[occluder_pixels]
+        + alpha * occluder_color
     )
 
     return np.clip(result, 0, 255).astype(np.uint8)
+
+
+
+def save_contact_sheet(
+    images,
+    records,
+    output_path,
+    title,
+    image_type="rgb",
+    point_data=None,
+):
+    """
+    Save a horizontal contact sheet.
+    Optionally draw tracked-point classifications.
+    """
+    n = len(images)
+
+    if n == 0:
+        return
+
+    fig, axes = plt.subplots(
+        1,
+        n,
+        figsize=(5 * n, 5),
+        squeeze=False,
+    )
+
+    for i, (image, record) in enumerate(
+        zip(images, records)
+    ):
+        ax = axes[0, i]
+
+        if image_type == "mask":
+            ax.imshow(image, cmap="gray", vmin=0, vmax=255)
+        else:
+            ax.imshow(image)
+
+        # Draw projected target points.
+        if point_data is not None:
+            points = point_data[i]
+            xy = points["xy"]
+
+            categories = [
+                (
+                    "visible_on_target",
+                    "lime",
+                    "o",
+                    "Visible on target",
+                ),
+                (
+                    "invisible_on_occluder",
+                    "red",
+                    "x",
+                    "Hidden by selected occluder",
+                ),
+                (
+                    "invisible_on_other",
+                    "yellow",
+                    "x",
+                    "Hidden elsewhere",
+                ),
+                (
+                    "visible_on_other",
+                    "magenta",
+                    "+",
+                    "Visible outside target",
+                ),
+            ]
+
+            for key, color, marker, label in categories:
+                selected_points = points[key].astype(bool)
+
+                if not selected_points.any():
+                    continue
+
+                ax.scatter(
+                    xy[selected_points, 0],
+                    xy[selected_points, 1],
+                    c=color,
+                    marker=marker,
+                    s=22,
+                    linewidths=1.2,
+                    label=label,
+                )
+
+        if image_type == "overlay":
+            ax.set_title(
+                f"{record['category']}\n"
+                f"Frame {record['frame']}\n"
+                f"Occlusion: {record['occlusion']:.1%}"
+            )
+        else:
+            ax.set_title(
+                f"{record['category']}\n"
+                f"Frame {record['frame']}"
+            )
+
+        ax.axis("off")
+
+    from matplotlib.lines import Line2D
+
+    if point_data is not None:
+        legend_elements = [
+            Line2D(
+                [0], [0],
+                marker="o",
+                color="w",
+                markerfacecolor="lime",
+                markersize=7,
+                label="Visible on target",
+            ),
+            Line2D(
+                [0], [0],
+                marker="x",
+                color="red",
+                markersize=7,
+                label="Invisible on selected occluder",
+            ),
+            Line2D(
+                [0], [0],
+                marker="x",
+                color="yellow",
+                markersize=7,
+                label="Invisible on other instances",
+            ),
+            Line2D(
+                [0], [0],
+                marker="+",
+                color="magenta",
+                markersize=7,
+                label="Visible outside target",
+            ),
+        ]
+
+        fig.legend(
+            handles=legend_elements,
+            loc="lower center",
+            ncol=4,
+            fontsize=8,
+        )
+
+        fig.subplots_adjust(bottom=0.15)
+
+    fig.suptitle(title, fontsize=15)
+    plt.tight_layout()
+
+    plt.savefig(
+        output_path,
+        dpi=150,
+        bbox_inches="tight",
+    )
+
+    plt.close()
 
 
 def validate_sequence(sequence_dir):
@@ -56,15 +231,18 @@ def validate_sequence(sequence_dir):
     rgb_dir = sequence_dir / "rgb"
     instance_dir = sequence_dir / "instance_masks"
     target_dir = sequence_dir / "target_masks"
+    points_dir = sequence_dir / "tracked_points"
 
     target_id = metadata["target_id"]
     occluder_id = metadata["occluder_id"]
 
     report = []
+    valid_records = []
 
     rgb_images = []
     target_masks = []
     overlays = []
+    tracked_point_data = []
 
     errors = []
 
@@ -83,11 +261,13 @@ def validate_sequence(sequence_dir):
         rgb_path = rgb_dir / f"{frame_name}.jpg"
         instance_path = instance_dir / f"{frame_name}.npy"
         target_path = target_dir / f"{frame_name}.png"
+        points_path = points_dir / f"{frame_name}.npz"
 
         checks = {
             "rgb_exists": rgb_path.exists(),
             "instance_exists": instance_path.exists(),
             "target_exists": target_path.exists(),
+            "points_exist": points_path.exists(),
         }
 
         if not all(checks.values()):
@@ -99,6 +279,40 @@ def validate_sequence(sequence_dir):
         rgb = load_rgb(rgb_path)
         instance = load_instance_mask(instance_path)
         target = load_binary_mask(target_path)
+
+        # Load projected target points and their classifications.
+        point_file = np.load(points_path)
+
+        point_data = {
+            key: point_file[key]
+            for key in point_file.files
+        }
+        point_file.close()
+
+        # Check that all point arrays have matching lengths.
+        point_count = len(point_data["point_ids"])
+
+        point_shapes_valid = all(
+            len(point_data[key]) == point_count
+            for key in [
+                "xy",
+                "valid",
+                "visible",
+                "in_bounds",
+                "usable",
+                "labels",
+                "visible_on_target",
+                "invisible_on_occluder",
+                "invisible_on_other",
+                "visible_on_other",
+            ]
+        )
+
+        if not point_shapes_valid:
+            errors.append(
+                f"Tracked-point array length mismatch at frame {frame}"
+            )
+            continue
 
         # Dimensions
         dimensions_match = (
@@ -116,29 +330,40 @@ def validate_sequence(sequence_dir):
         binary_values = set(np.unique(target).tolist())
         binary_valid = binary_values.issubset({0, 255})
 
-        # Target mask should match the corresponding
-        # visible instance in the full-scene mask.
-        expected_target = (instance == target_id).astype(
-            np.uint8
-        ) * 255
+        # Target mask should match the visible target
+        # in the full-scene instance mask.
+        expected_target = (
+            (instance == target_id).astype(np.uint8) * 255
+        )
 
         mask_match = np.array_equal(
             target.astype(np.uint8),
-            expected_target
+            expected_target,
         )
 
-        # Confirm that the occluder is present.
+        # Confirm that the selected occluder is present.
         occluder_present = np.any(
             instance == occluder_id
         )
 
-        # Target and occluder should be different IDs.
+        # Target and occluder should have distinct IDs.
         distinct_ids = target_id != occluder_id
 
         # Pixel area statistics
         target_area = int((target > 0).sum())
+
         occluder_area = int(
             (instance == occluder_id).sum()
+        )
+
+        total_pixels = target.shape[0] * target.shape[1]
+
+        target_area_fraction = (
+            target_area / total_pixels
+        )
+
+        occluder_area_fraction = (
+            occluder_area / total_pixels
         )
 
         estimated_occlusion = float(
@@ -147,7 +372,10 @@ def validate_sequence(sequence_dir):
 
         # Chronological and monotonic checks
         chronological = frame > previous_frame
-        increasing = estimated_occlusion > previous_occlusion
+
+        increasing = (
+            estimated_occlusion > previous_occlusion
+        )
 
         if record["category"] == "baseline":
             increasing = True
@@ -168,21 +396,34 @@ def validate_sequence(sequence_dir):
                 f"Validation failure at frame {frame}: {checks}"
             )
 
-        # Compare pixel area with baseline area.
-        # This is diagnostic, not the point-based
-        # occlusion ground truth.
+        # -------------------------------------------------
+        # Create RGB overlay
+        # -------------------------------------------------
+
+        overlay = overlay_instances(
+            rgb,
+            target,
+            instance,
+            target_id,
+            occluder_id,
+        )
+
+        # Store images and records together so they
+        # cannot become misaligned if a frame is skipped.
         rgb_images.append(rgb)
         target_masks.append(target)
-        overlays.append(
-            overlay_mask(rgb, target)
-        )
+        overlays.append(overlay)
+        tracked_point_data.append(point_data)
+        valid_records.append(record)
 
         report.append({
             "frame": frame,
             "category": record["category"],
             "point_occlusion": estimated_occlusion,
             "target_pixel_area": target_area,
+            "target_area_fraction": target_area_fraction,
             "occluder_pixel_area": occluder_area,
+            "occluder_area_fraction": occluder_area_fraction,
             "checks_passed": all(checks.values()),
         })
 
@@ -197,138 +438,105 @@ def validate_sequence(sequence_dir):
 
     report_df.to_csv(
         sequence_dir / "validation_report.csv",
-        index=False
+        index=False,
     )
 
     # -------------------------------------------------
     # Contact sheet: RGB
     # -------------------------------------------------
 
-    n = len(rgb_images)
-
-    if n == 0:
-        raise RuntimeError("No valid frames to visualize")
-
-    fig, axes = plt.subplots(
-        1, n,
-        figsize=(5 * n, 5),
-        squeeze=False
+    save_contact_sheet(
+        overlays,
+        valid_records,
+        sequence_dir / "tracked_point_overlay_contact_sheet.png",
+        "Target (Green) and Occluder (Red) with Tracked Points",
+        image_type="overlay",
+        point_data=tracked_point_data,
     )
-
-    for i, (image, record) in enumerate(
-        zip(rgb_images, records)
-    ):
-        axes[0, i].imshow(image)
-
-        axes[0, i].set_title(
-            f"{record['category']}\n"
-            f"Frame {record['frame']}\n"
-            f"Occlusion: {record['occlusion']:.1%}"
-        )
-
-        axes[0, i].axis("off")
-
-    plt.tight_layout()
-
-    plt.savefig(
-        sequence_dir / "rgb_contact_sheet.png",
-        dpi=150
-    )
-
-    plt.close()
 
     # -------------------------------------------------
     # Contact sheet: target masks
     # -------------------------------------------------
 
-    fig, axes = plt.subplots(
-        1, n,
-        figsize=(5 * n, 5),
-        squeeze=False
-    )
-
-    for i, (mask, record) in enumerate(
-        zip(target_masks, records)
-    ):
-        axes[0, i].imshow(mask, cmap="gray")
-
-        axes[0, i].set_title(
-            f"{record['category']}\n"
-            f"Frame {record['frame']}"
-        )
-
-        axes[0, i].axis("off")
-
-    plt.tight_layout()
-
-    plt.savefig(
+    save_contact_sheet(
+        target_masks,
+        valid_records,
         sequence_dir / "target_mask_contact_sheet.png",
-        dpi=150
+        "Visible Target Masks",
+        image_type="mask",
     )
-
-    plt.close()
 
     # -------------------------------------------------
-    # Contact sheet: overlays
+    # Contact sheet: target + occluder overlays
     # -------------------------------------------------
 
-    fig, axes = plt.subplots(
-        1, n,
-        figsize=(5 * n, 5),
-        squeeze=False
+    save_contact_sheet(
+        overlays,
+        valid_records,
+        sequence_dir / "segmentation_overlay_contact_sheet.png",
+        "Target (Green) and Occluder (Red)",
+        image_type="overlay",
     )
-
-    for i, (image, record) in enumerate(
-        zip(overlays, records)
-    ):
-        axes[0, i].imshow(image)
-
-        axes[0, i].set_title(
-            f"{record['category']}\n"
-            f"Occlusion: {record['occlusion']:.1%}"
-        )
-
-        axes[0, i].axis("off")
-
-    plt.tight_layout()
-
-    plt.savefig(
-        sequence_dir / "overlay_contact_sheet.png",
-        dpi=150
-    )
-
-    plt.close()
 
     # -------------------------------------------------
     # Occlusion progression
     # -------------------------------------------------
 
-    frames = [r["frame"] for r in records]
+    frames = [
+        r["frame"] for r in valid_records
+    ]
 
     occlusion = [
         r["occlusion"] * 100
-        for r in records
+        for r in valid_records
     ]
 
-    fig, ax = plt.subplots(figsize=(10, 5))
+    target_areas = [
+        r["target_pixel_area"]
+        for r in report
+    ]
 
-    ax.plot(
+    fig, ax1 = plt.subplots(figsize=(10, 5))
+
+    ax1.plot(
         frames,
         occlusion,
-        marker="o"
+        marker="o",
+        label="Tracked-point occlusion",
     )
 
-    ax.set_xlabel("Frame")
-    ax.set_ylabel("Estimated occlusion (%)")
-    ax.set_title("Target object occlusion progression")
+    ax1.set_xlabel("Frame")
+    ax1.set_ylabel("Tracked-point occlusion (%)")
+    ax1.set_title("Target Occlusion Progression")
+    ax1.grid(True)
 
-    ax.grid(True)
+    # Show visible target area on a second axis.
+    ax2 = ax1.twinx()
+
+    ax2.plot(
+        frames,
+        target_areas,
+        marker="s",
+        linestyle="--",
+        label="Visible target pixels",
+    )
+
+    ax2.set_ylabel("Visible target mask pixels")
+
+    lines1, labels1 = ax1.get_legend_handles_labels()
+    lines2, labels2 = ax2.get_legend_handles_labels()
+
+    ax1.legend(
+        lines1 + lines2,
+        labels1 + labels2,
+        loc="best",
+    )
 
     plt.tight_layout()
 
     plt.savefig(
         sequence_dir / "occlusion_progression.png",
-        dpi=150
+        dpi=150,
     )
 
     plt.close()
@@ -347,10 +555,25 @@ def validate_sequence(sequence_dir):
     if len(report_df):
         print(
             "All frame checks passed:",
-            report_df["checks_passed"].all()
+            report_df["checks_passed"].all(),
         )
 
-    print("Errors:", len(errors))
+        print("\nFRAME STATISTICS")
+        print("----------------")
+
+        print(
+            report_df[
+                [
+                    "category",
+                    "frame",
+                    "point_occlusion",
+                    "target_pixel_area",
+                    "occluder_pixel_area",
+                ]
+            ].to_string(index=False)
+        )
+
+    print("\nErrors:", len(errors))
 
     for error in errors:
         print("ERROR:", error)
@@ -369,7 +592,7 @@ if __name__ == "__main__":
 
     parser.add_argument(
         "--sequence",
-        required=True
+        required=True,
     )
 
     args = parser.parse_args()

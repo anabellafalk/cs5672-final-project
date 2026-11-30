@@ -29,6 +29,18 @@ MIN_OCCLUDED_FRAMES = 2
 MIN_MASK_AREA_RATIO = 0.005  # 0.5% of image
 MAX_MASK_AREA_RATIO = 0.30   # 30% of image
 
+# At least this fraction of all hidden target points must
+# be attributed to the selected occluder.
+MIN_SELECTED_OCCLUDER_SHARE = 0.50
+
+# Target image-space stability thresholds.
+# Center displacement is normalized by the image diagonal.
+MAX_TARGET_CENTER_SHIFT = 0.10
+
+# Visible target bounding-box area relative to baseline.
+MIN_TARGET_AREA_RATIO = 0.50
+MAX_TARGET_AREA_RATIO = 2.00
+
 
 # ---------------------------------------------------------
 # Data loading
@@ -69,13 +81,18 @@ def find_numbered_file(directory, index, extensions):
 def get_point_pixels(xy, width, height):
     """
     Convert trajectory coordinates to integer pixel coordinates.
-    Returns coordinates and an in-bounds mask.
+    Safely handles NaN and infinite coordinates.
     """
-    x = np.rint(xy[:, 0]).astype(np.int64)
-    y = np.rint(xy[:, 1]).astype(np.int64)
+    finite = np.isfinite(xy).all(axis=1)
+
+    x = np.zeros(len(xy), dtype=np.int64)
+    y = np.zeros(len(xy), dtype=np.int64)
+
+    x[finite] = np.rint(xy[finite, 0]).astype(np.int64)
+    y[finite] = np.rint(xy[finite, 1]).astype(np.int64)
 
     in_bounds = (
-        np.isfinite(xy).all(axis=1)
+        finite
         & (x >= 0)
         & (x < width)
         & (y >= 0)
@@ -83,7 +100,6 @@ def get_point_pixels(xy, width, height):
     )
 
     return x, y, in_bounds
-
 
 # ---------------------------------------------------------
 # Load sequence
@@ -129,6 +145,7 @@ def associate_target_points(
     frame_mask,
     frame_xy,
     frame_valid,
+    frame_visible,
     target_id,
 ):
     H, W = frame_mask.shape
@@ -137,9 +154,12 @@ def associate_target_points(
         frame_xy, W, H
     )
 
+    # Only use points that are valid AND visible
+    # in the baseline frame.
     good = (
         in_bounds
         & (frame_valid > 0.5)
+        & (frame_visible > 0.5)
     )
 
     point_labels = np.full(
@@ -158,9 +178,42 @@ def associate_target_points(
     return target_points
 
 
+def get_instance_bbox(mask, instance_id):
+    """
+    Return the bounding box, center, and area of an instance.
+
+    Coordinates use (x, y).
+    Returns None if the instance is absent.
+    """
+    ys, xs = np.where(mask == instance_id)
+
+    if len(xs) == 0:
+        return None
+
+    x_min = int(xs.min())
+    x_max = int(xs.max())
+    y_min = int(ys.min())
+    y_max = int(ys.max())
+
+    width = x_max - x_min + 1
+    height = y_max - y_min + 1
+
+    return {
+        "bbox": [x_min, y_min, x_max, y_max],
+        "center": [
+            float((x_min + x_max) / 2),
+            float((y_min + y_max) / 2),
+        ],
+        "area": int(len(xs)),
+        "width": int(width),
+        "height": int(height),
+    }
+
+
 # ---------------------------------------------------------
 # Analyze one target
 # ---------------------------------------------------------
+
 
 def analyze_target(data, baseline_frame, target_id):
     trajs = data["trajs"]
@@ -181,7 +234,21 @@ def analyze_target(data, baseline_frame, target_id):
         baseline_mask,
         trajs[baseline_frame],
         valids[baseline_frame],
+        visibs[baseline_frame],
         target_id,
+    )
+
+    baseline_target_bbox = get_instance_bbox(
+        baseline_mask,
+        target_id
+    )
+
+    if baseline_target_bbox is None:
+        return None
+
+    image_height, image_width = baseline_mask.shape
+    image_diagonal = np.sqrt(
+        image_width ** 2 + image_height ** 2
     )
 
     point_indices = np.where(target_points)[0]
@@ -189,10 +256,7 @@ def analyze_target(data, baseline_frame, target_id):
     if len(point_indices) < MIN_TARGET_POINTS:
         return None
 
-    # Store frame-level statistics.
     frame_stats = []
-
-    # Count which instance IDs cover hidden target points.
     occluder_counts = Counter()
 
     for t in range(baseline_frame, T):
@@ -205,6 +269,36 @@ def analyze_target(data, baseline_frame, target_id):
 
         mask = load_mask(mask_path)
         H, W = mask.shape
+
+        # Visible target bounding box in this frame.
+        target_bbox = get_instance_bbox(mask, target_id)
+
+        # Reject frames where the target is completely invisible.
+        if target_bbox is None:
+            continue
+
+        # Target center displacement relative to baseline.
+        dx = (
+            target_bbox["center"][0]
+            - baseline_target_bbox["center"][0]
+        )
+        dy = (
+            target_bbox["center"][1]
+            - baseline_target_bbox["center"][1]
+        )
+
+        center_shift = float(
+            np.sqrt(dx ** 2 + dy ** 2) / image_diagonal
+        )
+
+        # Apparent bounding-box area relative to baseline.
+        target_area_ratio = float(
+            target_bbox["area"]
+            / max(baseline_target_bbox["area"], 1)
+        )
+
+        # Number of visible pixels belonging to the original target.
+        target_pixel_area = int(np.sum(mask == target_id))
 
         xy = trajs[t, point_indices]
         valid = valids[t, point_indices] > 0.5
@@ -227,15 +321,36 @@ def analyze_target(data, baseline_frame, target_id):
             y[usable], x[usable]
         ]
 
-        # A point is considered hidden when the
-        # annotation says invisible and the projected
-        # pixel belongs to another foreground instance.
+        # Calculate the area occupied by each instance.
+        ids, counts = np.unique(mask, return_counts=True)
+
+        instance_area_ratios = {
+            int(instance_id): count / mask.size
+            for instance_id, count in zip(ids, counts)
+        }
+
+        # Exclude large surfaces, such as the floor.
+        MAX_OCCLUDER_AREA_RATIO = 0.20
+
+        # Candidate occluders must:
+        # 1. Be associated with invisible target points.
+        # 2. Have a non-background instance label.
+        # 3. Be different from the target.
+        # 4. Occupy no more than 20% of the image.
         hidden = (
             usable
             & (~visible)
             & (labels != 0)
             & (labels != target_id)
         )
+
+        eligible_occluder = np.array([
+            instance_area_ratios.get(int(label), 1.0)
+            <= MAX_OCCLUDER_AREA_RATIO
+            for label in labels
+        ])
+
+        hidden = hidden & eligible_occluder
 
         hidden_labels = labels[hidden]
 
@@ -245,22 +360,29 @@ def analyze_target(data, baseline_frame, target_id):
         frame_stats.append({
             "frame": t,
             "usable": int(usable.sum()),
-            "visible": int((usable & visible).sum()),
+            "hidden_points": int(hidden.sum()),
             "hidden_labels": hidden_labels,
             "labels": labels,
             "usable_mask": usable,
+            "target_pixel_area": target_pixel_area,
+
+            # Target stability measurements.
+            "target_center_shift": center_shift,
+            "target_area_ratio": target_area_ratio,
+
+            # Preserve path for selected-occluder measurements.
+            "mask_path": str(mask_path),
         })
 
     if not occluder_counts:
         return None
 
-    # Select the dominant occluder.
+    # Select the dominant occluder across the sequence.
     occluder_id, count = occluder_counts.most_common(1)[0]
 
     if count < MIN_OCCLUDER_POINTS:
         return None
 
-    # Recalculate frame-level ratios for this pair.
     results = []
 
     for stats in frame_stats:
@@ -268,51 +390,77 @@ def analyze_target(data, baseline_frame, target_id):
         labels = stats["labels"]
         usable = stats["usable_mask"]
 
-        # Only count hidden points attributed to
-        # the selected occluder.
-        occluded = np.sum(
-            (labels == occluder_id) & usable
+        # Measure the selected occluder's visible bounding box.
+        frame_mask = load_mask(stats["mask_path"])
+
+        occluder_bbox = get_instance_bbox(
+            frame_mask,
+            occluder_id
         )
 
-        # Also require the points to be annotated
-        # as invisible.
-        # The projected mask label is the evidence
-        # for which instance is in front.
-        frame = stats["frame"]
+        if occluder_bbox is None:
+            continue
 
-        xy = trajs[frame, point_indices]
-        mask_shape = load_mask(
-            find_numbered_file(
-                data["mask_dir"],
-                frame,
-                [".png", ".tif", ".tiff"]
-            )
-        ).shape
-
-        x, y, in_bounds = get_point_pixels(
-            xy, mask_shape[1], mask_shape[0]
-        )
-
-        visible = visibs[frame, point_indices] > 0.5
-        valid = valids[frame, point_indices] > 0.5
-
-        actually_hidden = (
+        # Points hidden specifically by the selected occluder.
+        selected_hidden = (
             usable
-            & valid
-            & in_bounds
-            & (~visible)
             & (labels == occluder_id)
         )
 
-        occluded = int(actually_hidden.sum())
+        occluded_by_selected = int(selected_hidden.sum())
 
-        ratio = occluded / max(stats["usable"], 1)
+        # Points hidden by ANY foreground instance.
+        hidden_by_any = stats["hidden_points"]
+
+        # Points hidden by instances other than the selected one.
+        hidden_by_other = max(
+            hidden_by_any - occluded_by_selected,
+            0
+        )
+
+        # Fraction of all usable target points hidden by
+        # the selected occluder. This remains the main
+        # occlusion measurement used for the bins.
+        occlusion = (
+            occluded_by_selected
+            / max(stats["usable"], 1)
+        )
+
+        # Fraction of all hidden points attributable to
+        # the selected occluder.
+        selected_occluder_share = (
+            occluded_by_selected / hidden_by_any
+            if hidden_by_any > 0
+            else 0.0
+        )
+
+        # Other-instance occlusion relative to all usable points.
+        other_occlusion = (
+            hidden_by_other / max(stats["usable"], 1)
+        )
 
         results.append({
-            "frame": frame,
-            "occlusion": float(ratio),
+            "frame": stats["frame"],
+            "occlusion": float(occlusion),
+            "other_occlusion": float(other_occlusion),
+            "selected_occluder_share": float(
+                selected_occluder_share
+            ),
             "usable_points": stats["usable"],
-            "occluded_points": occluded,
+            "occluded_points": occluded_by_selected,
+            "other_occluded_points": hidden_by_other,
+            "hidden_points": hidden_by_any,
+            "target_pixel_area": stats["target_pixel_area"],
+
+            "target_center_shift": stats["target_center_shift"],
+            "target_area_ratio": stats["target_area_ratio"],
+
+            "target_bbox": get_instance_bbox(
+                frame_mask, target_id
+            )["bbox"],
+            "occluder_bbox": occluder_bbox["bbox"],
+            "occluder_center": occluder_bbox["center"],
+            "occluder_area": occluder_bbox["area"],
         })
 
     return {
@@ -359,11 +507,14 @@ def select_frames(analysis):
             )
         ]
 
+        # No valid frame in this occlusion range.
         if not candidates:
+            print(
+                f"No candidate found for {name} "
+                f"({low:.0%}-{high:.0%})"
+            )
             continue
 
-        # Choose the candidate nearest the middle
-        # of the desired occlusion range.
         midpoint = (low + high) / 2
 
         best = min(
@@ -379,7 +530,12 @@ def select_frames(analysis):
         previous_frame = best["frame"]
         previous_ratio = best["occlusion"]
 
+    # Require at least baseline plus two occlusion levels.
     if len(selected) < 3:
+        print(
+            f"Only found {len(selected)} valid frames. "
+            "At least 3 are required."
+        )
         return None
 
     return selected
@@ -388,6 +544,7 @@ def select_frames(analysis):
 # ---------------------------------------------------------
 # Export
 # ---------------------------------------------------------
+
 
 def export_sequence(
     data,
@@ -401,11 +558,56 @@ def export_sequence(
     rgb_out = output_dir / "rgb"
     instance_out = output_dir / "instance_masks"
     target_out = output_dir / "target_masks"
+    points_out = output_dir / "tracked_points"
 
-    for directory in [rgb_out, instance_out, target_out]:
+    for directory in [
+        rgb_out,
+        instance_out,
+        target_out,
+        points_out,
+    ]:
         directory.mkdir(exist_ok=True)
 
     records = []
+
+    target_label = analysis["target_id"]
+    occluder_label = analysis["occluder_id"]
+
+    # ---------------------------------------------------------
+    # Identify the original target's tracked points at baseline
+    # ---------------------------------------------------------
+
+    baseline_frame = selected[0]["frame"]
+
+    baseline_mask = load_mask(
+        find_numbered_file(
+            data["mask_dir"],
+            baseline_frame,
+            [".png", ".tif", ".tiff"]
+        )
+    )
+
+    target_point_ids = np.where(
+        associate_target_points(
+            baseline_mask,
+            data["trajs"][baseline_frame],
+            data["valids"][baseline_frame],
+            data["visibs"][baseline_frame],
+            target_label,
+        )
+    )[0]
+
+    print(
+        "\nOriginal target tracked points:",
+        len(target_point_ids)
+    )
+
+    print("\nINSTANCE ID VALIDATION")
+    print("----------------------")
+
+    # ---------------------------------------------------------
+    # Export each selected frame
+    # ---------------------------------------------------------
 
     for item in selected:
 
@@ -426,65 +628,123 @@ def export_sequence(
         rgb = Image.open(rgb_path).convert("RGB")
         mask = load_mask(mask_path)
 
-        # Infer the target's current instance label
-        # from the majority vote of visible tracked points.
-        point_ids = np.where(
-            associate_target_points(
-                load_mask(
-                    find_numbered_file(
-                        data["mask_dir"],
-                        selected[0]["frame"],
-                        [".png", ".tif", ".tiff"]
-                    )
-                ),
-                data["trajs"][selected[0]["frame"]],
-                data["valids"][selected[0]["frame"]],
-                analysis["target_id"],
-            )
-        )[0]
+        # Keep target and occluder identities fixed.
+        target_mask = (mask == target_label).astype(np.uint8)
+        occluder_mask = (mask == occluder_label).astype(np.uint8)
 
-        xy = data["trajs"][frame, point_ids]
-        x, y, in_bounds = get_point_pixels(
-            xy, mask.shape[1], mask.shape[0]
+        if target_mask.sum() == 0:
+            print(
+                f"Skipping frame {frame}: "
+                f"target instance {target_label} is fully occluded"
+            )
+            continue
+
+        if occluder_mask.sum() == 0:
+            raise ValueError(
+                f"Occluder instance {occluder_label} is absent "
+                f"from frame {frame}"
+            )
+
+        # -----------------------------------------------------
+        # Get projected coordinates and visibility of original
+        # target points in this frame.
+        # -----------------------------------------------------
+
+        xy = data["trajs"][frame, target_point_ids].copy()
+
+        valid = (
+            data["valids"][frame, target_point_ids] > 0.5
         )
 
         visible = (
-            (data["visibs"][frame, point_ids] > 0.5)
-            & (data["valids"][frame, point_ids] > 0.5)
-            & in_bounds
+            data["visibs"][frame, target_point_ids] > 0.5
         )
 
-        visible_labels = mask[y[visible], x[visible]]
-
-        if len(visible_labels) == 0:
-            raise ValueError(
-                f"No visible target points in frame {frame}"
-            )
-
-        target_label = int(
-            Counter(visible_labels.tolist()).most_common(1)[0][0]
+        x, y, in_bounds = get_point_pixels(
+            xy,
+            mask.shape[1],
+            mask.shape[0],
         )
 
-        # Check that the majority-voted target label
-        # is consistent with the original target ID.
-        # This is an important validation of identity.
-        if target_label != analysis["target_id"]:
-            raise ValueError(
-                f"Target ID changed at frame {frame}: "
-                f"{analysis['target_id']} -> {target_label}. "
-                "Need trajectory-based instance association."
-            )
+        usable = valid & in_bounds
 
-        # Save original RGB and full instance labels.
-        rgb.save(rgb_out / f"frame_{frame:05d}.jpg")
+        # Instance label at each projected point location.
+        # -1 means the point is invalid or outside the image.
+        labels = np.full(
+            len(target_point_ids),
+            -1,
+            dtype=np.int64,
+        )
+
+        labels[usable] = mask[
+            y[usable],
+            x[usable],
+        ]
+
+        # -----------------------------------------------------
+        # Classify tracked points for visualization.
+        # -----------------------------------------------------
+
+        visible_on_target = (
+            usable
+            & visible
+            & (labels == target_label)
+        )
+
+        invisible_on_occluder = (
+            usable
+            & (~visible)
+            & (labels == occluder_label)
+        )
+
+        invisible_on_other = (
+            usable
+            & (~visible)
+            & (labels != occluder_label)
+            & (labels != -1)
+        )
+
+        visible_on_other = (
+            usable
+            & visible
+            & (labels != target_label)
+        )
+
+        print(f"\nFrame {frame}:")
+        print(
+            "  Visible on target:",
+            int(visible_on_target.sum())
+        )
+        print(
+            "  Invisible on selected occluder:",
+            int(invisible_on_occluder.sum())
+        )
+        print(
+            "  Invisible on other instances:",
+            int(invisible_on_other.sum())
+        )
+        print(
+            "  Visible on other instances:",
+            int(visible_on_other.sum())
+        )
+
+        print(
+            "  Projected instance labels:",
+            Counter(labels[usable].tolist())
+        )
+
+        # -----------------------------------------------------
+        # Save original RGB, full instance mask, and target mask.
+        # -----------------------------------------------------
+
+        rgb.save(
+            rgb_out / f"frame_{frame:05d}.jpg"
+        )
 
         np.save(
             instance_out / f"frame_{frame:05d}.npy",
             mask.astype(np.int32)
         )
-
-        # Binary visible target mask.
-        target_mask = (mask == target_label).astype(np.uint8)
 
         Image.fromarray(
             target_mask * 255
@@ -492,24 +752,102 @@ def export_sequence(
             target_out / f"frame_{frame:05d}.png"
         )
 
+        # -----------------------------------------------------
+        # Save tracked-point information.
+        # -----------------------------------------------------
+
+        np.savez_compressed(
+            points_out / f"frame_{frame:05d}.npz",
+
+            # Original PointOdyssey point IDs.
+            point_ids=target_point_ids,
+
+            # Projected image coordinates (x, y).
+            xy=xy,
+
+            # Point validity and visibility annotations.
+            valid=valid,
+            visible=visible,
+
+            # Whether projected coordinates fall inside the image.
+            in_bounds=in_bounds,
+            usable=usable,
+
+            # Instance mask label at each projected location.
+            labels=labels,
+
+            # Explicit point classifications.
+            visible_on_target=visible_on_target,
+            invisible_on_occluder=invisible_on_occluder,
+            invisible_on_other=invisible_on_other,
+            visible_on_other=visible_on_other,
+        )
+
+        # -----------------------------------------------------
+        # Save frame metadata.
+        # -----------------------------------------------------
+
         records.append({
             "frame": frame,
             "category": item["category"],
+            # Occlusion caused by the selected occluder.
             "occlusion": item["occlusion"],
+
+            # Occlusion caused by all other instances.
+            "other_occlusion": item["other_occlusion"],
+
+            # Fraction of all hidden points attributable to
+            # the selected occluder.
+            "selected_occluder_share": item["selected_occluder_share"],
+
+            # Individual point counts.
+            "occluded_points": item["occluded_points"],
+            "other_occluded_points": item["other_occluded_points"],
+            "hidden_points": item["hidden_points"],
+
             "visible_fraction_estimate": 1 - item["occlusion"],
             "target_id": target_label,
-            "occluder_id": analysis["occluder_id"],
+            "occluder_id": occluder_label,
             "target_points": analysis["target_points"],
             "usable_points": item["usable_points"],
             "occluded_points": item["occluded_points"],
+            "target_pixel_area": int(target_mask.sum()),
+            "occluder_pixel_area": int(occluder_mask.sum()),
+            "visible_on_target": int(visible_on_target.sum()),
+            "invisible_on_occluder": int(
+                invisible_on_occluder.sum()
+            ),
+            "invisible_on_other": int(
+                invisible_on_other.sum()
+            ),
+            "visible_on_other": int(
+                visible_on_other.sum()
+            ),
         })
 
+    # ---------------------------------------------------------
     # Save metadata.
+    # ---------------------------------------------------------
+
     metadata = {
         "source_sequence": data["seq"].name,
-        "target_id": analysis["target_id"],
-        "occluder_id": analysis["occluder_id"],
+        "target_id": target_label,
+        "occluder_id": occluder_label,
         "target_points": analysis["target_points"],
+        "tracked_point_files": "tracked_points/",
+        "tracked_point_fields": [
+            "point_ids",
+            "xy",
+            "valid",
+            "visible",
+            "in_bounds",
+            "usable",
+            "labels",
+            "visible_on_target",
+            "invisible_on_occluder",
+            "invisible_on_other",
+            "visible_on_other",
+        ],
         "frames": records,
         "occlusion_definition": (
             "Fraction of valid in-frame target trajectories "
@@ -527,6 +865,8 @@ def export_sequence(
     )
 
     print(f"\nExported sequence to: {output_dir}")
+    print(f"Tracked points saved to: {points_out}")
+
 
 
 # ---------------------------------------------------------
@@ -677,7 +1017,7 @@ if __name__ == "__main__":
 
     parser.add_argument(
         "--output",
-        default="/outputs/sequence_0001"
+        default="./outputs/sequence_0001"
     )
 
     parser.add_argument(
