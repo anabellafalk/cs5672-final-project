@@ -182,7 +182,6 @@ bproc.init()
 bproc.camera.set_resolution(640, 480)
 bproc.camera.set_intrinsics_from_blender_params(lens=24, lens_unit="MILLIMETERS")  # wide-ish, like phone photos
 bproc.renderer.set_max_amount_of_samples(64)
-bproc.renderer.enable_segmentation_output(map_by=["category_id"], default_values={"category_id": 0})
 
 indices = list(range(args.start, len(targets), args.step))[:args.count]
 for idx in indices:
@@ -247,6 +246,7 @@ for idx in indices:
         bproc.camera.add_camera_pose(bproc.math.build_transformation_mat(loc, rot))
 
     # Render and save
+    bproc.renderer.enable_segmentation_output(map_by=["category_id"], default_values={"category_id": 0})
     data = bproc.renderer.render()
     views = []
     for v, (rgb, seg) in enumerate(zip(data["colors"], data["category_id_segmaps"])):
