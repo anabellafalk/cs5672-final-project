@@ -230,12 +230,18 @@ for idx in indices:
     for dtype in ROOM_RULES[t["abo_type"]]:
         if not distractors.get(dtype):
             continue
-        r = rng.choice(distractors[dtype])
-        objs = load_model(r["model_id"], int(r["ade_class_id"]) + 1)
-        if place_against_wall(objs, half, taken, rng):
-            placed.append({"model_id": r["model_id"], "abo_type": dtype})
-        else:
-            delete(objs)
+        for _ in range(3):   # a few tries to find a model that stands on the floor
+            r = rng.choice(distractors[dtype])
+            objs = load_model(r["model_id"], int(r["ade_class_id"]) + 1)
+            dlo, dhi = bounds(objs)
+            if dtype != "PLANTER" and dhi[2] - dlo[2] < 0.4:
+                delete(objs)            # too flat: e.g. a wall shelf, which would lie on the floor
+                continue
+            if place_against_wall(objs, half, taken, rng):
+                placed.append({"model_id": r["model_id"], "abo_type": dtype})
+            else:
+                delete(objs)
+            break
 
     # Cameras: N_VIEWS evenly spaced angles at eye level, aimed at the target
     angles = [k * 360.0 / N_VIEWS for k in range(N_VIEWS)]
