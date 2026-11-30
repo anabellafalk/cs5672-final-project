@@ -1,13 +1,12 @@
-"""Blender test: render one ABO chair on a floor from 2 angles, with its mask.
-
-Run from the repo folder in Colab:
-    blenderproc run blender/test_render.py
-
-Outputs (to Drive, cv_project/abo/test_render/):
-    rgb_<i>.npy   rendered image
-    seg_<i>.npy   mask: 0 = background, ADE20K class id + 1 = object
-"""
-import blenderproc as bproc  # must be the first import
+import blenderproc as bproc  # must be the very first line of the file
+# Blender test: render one ABO chair on a floor from 2 angles, with its mask.
+#
+# Run from the repo folder in Colab:
+#     blenderproc run blender/test_render.py
+#
+# Outputs (to Drive, cv_project/abo/test_render/):
+#     rgb_<i>.npy   rendered image
+#     seg_<i>.npy   mask: 0 = background, ADE20K class id + 1 = object
 import csv
 import os
 
