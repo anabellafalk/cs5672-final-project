@@ -10,7 +10,7 @@ from PIL import Image
 from tqdm import tqdm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
+ROOT = os.path.dirname(os.path.dirname(HERE))   # repo root: the folder that contains src/
 sys.path.insert(0, ROOT)   # so `src.` imports resolve
 sys.path.insert(0, HERE)   # so night_map / night_data resolve
 
