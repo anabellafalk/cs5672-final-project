@@ -30,7 +30,7 @@ TARGETS = {
     "STOOL_SEATING": "stool", "OTTOMAN": "ottoman", "BED": "bed",
 }
 DISTRACTORS = {
-    "RUG": "rug", "PILLOW": "pillow", "PLANTER": "flowerpot",
+    "RUG": "rug", "PILLOW": "pillow", "PLANTER": "pot",
     "WALL_ART": "painting", "CABINET": "cabinet", "SHELF": "shelf",
     "VASE": "vase", "DESK": "desk", "DRESSER": "chest of drawers",
 }
