@@ -1,8 +1,9 @@
 import os, glob, random, csv
 import numpy as np
 from PIL import Image
+import kagglehub
 
-ROOT = "/Users/anabellafalk/.cache/kagglehub/datasets/giangtunhng/night-city-data/versions/1/night_city"
+ROOT = os.path.join(kagglehub.dataset_download("giangtunhng/night-city-data"), "night_city")
 IMG_DIR = f"{ROOT}/NightCity-images/images/val"
 LBL_DIR = f"{ROOT}/NightCity-label/NightCity-label/label/val"
 
