@@ -3,7 +3,7 @@ import numpy as np
 from transformers import AutoConfig
 
 CKPT = "Intel/dpt-large-ade"          # change to the checkpoint you actually use
-MAPPING_JSON = "nighttime/ade_to_trainid.json"
+MAPPING_JSON = "src/nighttime/ade_to_trainid.json"
 CS_NAMES = ["road","sidewalk","building","wall","fence","pole","traffic light",
             "traffic sign","vegetation","terrain","sky","person","rider","car",
             "truck","bus","train","motorcycle","bicycle"]
