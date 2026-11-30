@@ -1,0 +1,26 @@
+{
+ "floors": [
+  "floor_tiles_02",
+  "brown_planks_03",
+  "plank_flooring_04",
+  "old_wooden_floor_01",
+  "medieval_wood",
+  "granite_tile_03"
+ ],
+ "walls": [
+  "white_rough_plaster",
+  "clay_plaster",
+  "white_plaster_rough_01",
+  "plastered_wall_04",
+  "blue_plaster_wall",
+  "plastered_wall_05"
+ ],
+ "hdris": [
+  "monochrome_studio_03",
+  "anniversary_lounge",
+  "aft_lounge",
+  "brown_photostudio_01",
+  "combination_room",
+  "empty_play_room"
+ ]
+}
