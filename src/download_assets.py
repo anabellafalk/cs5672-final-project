@@ -43,11 +43,15 @@ def fetch(url, dest):
     os.replace(dest + ".part", dest)
 
 
-def pick(assets, keywords, rng):
-    """Assets whose categories contain any keyword, seeded random sample."""
-    ids = sorted(a for a, info in assets.items()
-                 if any(k in c.lower() for c in info.get("categories", []) for k in keywords))
-    print(f"  {keywords}: {len(ids)} available")
+def pick(assets, include, exclude, rng, category=None):
+    """Assets whose name contains an include word and no exclude word, seeded sample."""
+    ids = sorted(
+        a for a, info in assets.items()
+        if any(k in a for k in include)
+        and not any(k in a for k in exclude)
+        and (category is None or category in [c.lower() for c in info.get("categories", [])])
+    )
+    print(f"  {include[:3]}...: {len(ids)} available")
     return rng.sample(ids, min(N_EACH, len(ids)))
 
 
@@ -71,10 +75,24 @@ def main():
 
     print("Choosing assets:")
     chosen = {
-        "floors": pick(textures, ["floor"], rng),
-        "walls": pick(textures, ["wall", "plaster"], rng),
-        "hdris": pick(hdris, ["indoor"], rng),
-    }
+    "floors": pick(textures,
+                    include=["wood", "parquet", "laminate", "plank", "carpet", "tile"],
+                    exclude=["moss", "grass", "rock", "gravel", "brick", "dirt",
+                            "damaged", "rough", "deck", "bark", "log"],
+                    rng=rng),
+    "walls": pick(textures,
+                    include=["plaster", "painted", "wallpaper", "wall_paint"],
+                    exclude=["brick", "rock", "stone", "castle", "climbing", "concrete",
+                            "damaged", "dirty", "rust", "moss"],
+                    rng=rng),
+    "hdris": pick(hdris,
+                    include=["room", "living", "interior", "apartment", "bedroom",
+                            "lounge", "studio", "kitchen", "office"],
+                    exclude=["church", "kerk", "shop", "factory", "warehouse", "garage",
+                            "hangar", "barn", "hayloft", "bridge", "station", "parking",
+                            "tunnel", "mall", "gym", "pool", "cathedral", "museum"],
+                    rng=rng, category="indoor"),
+}
 
     ok = {"floors": [], "walls": [], "hdris": []}
     for kind, ids in chosen.items():
