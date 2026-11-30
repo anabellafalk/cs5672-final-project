@@ -32,6 +32,10 @@ def gt_offset(df, masks, n=30):
     return max(hits, key=hits.get)
 
 def get_predictor(name):
+    if name == "upernet":
+        from src.upernet import load_upernet, predict_upernet
+        processor, model, device = load_upernet()
+        return lambda img: predict_upernet(img, processor, model, device)
     if name == "large":
         from src.dpt import load_dpt, predict
         processor, model, device = load_dpt()
@@ -43,7 +47,7 @@ def get_predictor(name):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root")
-    ap.add_argument("--model", choices=["large", "hybrid"], default="large")
+    ap.add_argument("--model", choices=["large", "hybrid", "upernet"], default="large")
     ap.add_argument("--save-preds", default=None)
     args = ap.parse_args()
 
@@ -95,7 +99,7 @@ def main():
         })
         if args.save_preds:
             Image.fromarray(pred.astype(np.uint8)).save(f"{args.save_preds}/{r.file}.png")
-            
+
     out = df.merge(pd.DataFrame(rows), on="file")
     path = f"outputs/pose_results_{args.model}.csv"
     out.to_csv(path, index=False)
