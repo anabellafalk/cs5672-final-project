@@ -1,8 +1,8 @@
 # Night/day eval: run DPT on a sampled set, score with the ADE20K -> Cityscapes lookup.
 # Usage (from repo root):
-#   python nighttime/night_eval.py --model large --limit 10
-#   python nighttime/night_eval.py --model large
-#   python nighttime/night_eval.py --model hybrid --csv outputs/day_sample.csv
+#   python src/nighttime/night_eval.py --model large --limit 10
+#   python src/nighttime/night_eval.py --model large
+#   python src/nighttime/night_eval.py --model hybrid --csv outputs/day_sample.csv
 import os, sys, time, argparse
 import numpy as np
 import pandas as pd
