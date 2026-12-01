@@ -25,6 +25,10 @@ def get_predictor(name):
         from src.dpt import load_dpt, predict
         processor, model, device = load_dpt()
         return (lambda img: predict(img, processor, model, device)), device
+    if name == "upernet":
+        from src.upernet import load_upernet, predict_upernet      # <- adjust to wherever the file lives
+        processor, model, device = load_upernet()
+        return (lambda img: predict_upernet(img, processor, model, device)), device
     from src.dpt_hybrid import load_hybrid, predict_hybrid
     model, device = load_hybrid()
     return (lambda img: predict_hybrid(img, model, device)), device
@@ -51,7 +55,7 @@ def class_stats(cm):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", default="outputs/night_sample.csv")
-    ap.add_argument("--model", choices=["large", "hybrid"], default="large")
+    ap.add_argument("--model", choices=["large", "hybrid", "upernet"], default="large")
     ap.add_argument("--out", default=None,
                     help="default: outputs/<set>_results_<model>.csv, e.g. outputs/night_results_large.csv")
     ap.add_argument("--limit", type=int, default=None, help="first N images only (sanity test)")
