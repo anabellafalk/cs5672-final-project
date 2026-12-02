@@ -1,0 +1,4 @@
+A - B,target_iou,pixel_acc
+DPT-Large - DPT-Hybrid,"0.046 [0.014, 0.080]","0.009 [0.000, 0.018]"
+DPT-Large - UperNet (CNN),"0.052 [0.014, 0.093]","0.013 [0.003, 0.023]"
+DPT-Hybrid - UperNet (CNN),"0.005 [-0.027, 0.036]","0.004 [-0.005, 0.015]"
