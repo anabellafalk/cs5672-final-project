@@ -1,0 +1,3 @@
+image,city,why,miou_upernet,miou_hybrid,miou_large
+Seoul_0188.png,seoul,largest model disagreement,0.3976794207633896,0.6185426201323598,0.3021622038854122
+YouTube_0064.png,youtube,largest model disagreement,0.274549844262738,0.4453043570424023,0.5594236185959132
