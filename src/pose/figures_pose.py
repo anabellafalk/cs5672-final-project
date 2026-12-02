@@ -1,11 +1,14 @@
 # Experiment 2 figures for the presentation.
-# Usage: python -m src.pose.figures_pose ROOT [--out DIR] [--no-models]
+# Usage: python -m src.pose.figures_pose ROOT [--out DIR] [--no-models] [--charts-only]
+#   --charts-only needs only the results CSVs (ROOT is ignored; pass any folder, e.g. .)
 #   ROOT = folder with the scene images/ and masks/ (e.g. /kaggle/input)
 # Makes (in --out):
 #   views.png         one sofa from all 5 angles (dataset slide)
 #   front_check.png   a few sofas/chairs at every angle (to see which angle is the front)
 #   iou_by_angle.png  target IoU by angle for the 3 models, 95% CI error bars
 #   found_rate.png    strict vs lenient "found it" rate for seating (DPT-Large)
+#   sofa_by_angle.png sofa target IoU by angle, front/back labelled
+#   hard_objects.png  lamp and stool IoU for the 3 models
 #   examples.png      image | ground truth | 3 models on chosen cases (runs the models; needs GPU)
 import argparse, gc, os
 import numpy as np, pandas as pd
@@ -35,7 +38,7 @@ def style(ax):
 
 def title(fig, text, sub):
     fig.text(0.02, 0.97, text, fontsize=14, weight="bold", color=INK, va="top")
-    fig.text(0.02, 0.905, sub, fontsize=10, color=INK2, va="top")
+    fig.text(0.02, 0.97 - 0.32 / fig.get_figheight(), sub, fontsize=10, color=INK2, va="top")
 
 def load_results():
     res = {}
@@ -102,6 +105,64 @@ def found_rate(res, out):
     title(fig, "DPT finds seating, but often picks the neighbouring class",
           "DPT-Large, 5 views × ~29 objects per type; most common predicted class on the target's pixels")
     fig.savefig(f"{out}/found_rate.png", dpi=200); plt.close(fig)
+
+def type_by_angle(res, out, abo_type="SOFA"):
+    """One object type: target IoU by angle for the 3 models (front/back labelled)."""
+    fig, ax = plt.subplots(figsize=(8, 4.6))
+    fig.subplots_adjust(top=0.76, left=0.08, right=0.80, bottom=0.12)
+    ends = []
+    for i, (m, name) in enumerate(MODELS.items()):
+        piv = res[m][res[m].abo_type == abo_type].pivot_table(index="scene", columns="angle_deg",
+                                                              values="target_iou")
+        stats = [boot_ci(piv[a]) for a in ANGLES]
+        x = np.array(ANGLES) + (i - 1) * 5
+        mean = [st[0] for st in stats]
+        err = [[st[0] - st[1] for st in stats], [st[2] - st[0] for st in stats]]
+        ax.errorbar(x, mean, yerr=err, color=COLORS[m], lw=2, marker="o", ms=7,
+                    mec="white", mew=1.5, elinewidth=1.2, capsize=0, label=name)
+        ends.append([mean[-1], name])
+    ends.sort()
+    for j in range(1, len(ends)):
+        ends[j][0] = max(ends[j][0], ends[j - 1][0] + 0.055)
+    for yv, name in ends:
+        ax.text(300, yv, name, color=INK, fontsize=10, va="center")
+    ax.set_xticks(ANGLES, ["0°\nfront", "72°", "144°\nback", "216°\nback", "288°"])
+    ax.set_xlim(-15, 298)
+    ax.set_ylim(0, 1.0)
+    ax.set_ylabel("Target IoU", color=INK2)
+    style(ax)
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), frameon=False, ncol=3, fontsize=9, labelcolor=INK)
+    n = res["large"][res["large"].abo_type == abo_type].scene.nunique()
+    title(fig, f"{TYPE_NAMES[abo_type]}s seen from behind hurt the weaker models",
+          f"Target IoU by camera angle, {n} {TYPE_NAMES[abo_type].lower()}s, 95% bootstrap CI")
+    fig.savefig(f"{out}/{abo_type.lower()}_by_angle.png", dpi=200); plt.close(fig)
+
+def hard_objects(res, out):
+    """Lamp and stool target IoU for the 3 models (horizontal bars, direct labels)."""
+    types = ["LAMP", "STOOL_SEATING"]
+    fig, ax = plt.subplots(figsize=(8, 3.6))
+    fig.subplots_adjust(top=0.72, left=0.12, right=0.95, bottom=0.12)
+    h, top = 0.26, 0
+    for i, (m, name) in enumerate(MODELS.items()):
+        vals = [res[m][res[m].abo_type == t].target_iou.mean() for t in types]
+        ys = np.arange(len(types)) + (i - 1) * (h + 0.02)
+        ax.barh(ys, vals, h, color=COLORS[m], label=name)
+        top = max(top, max(vals))
+        for yv, v in zip(ys, vals):
+            ax.text(v + 0.005, yv, f"{v:.2f}", va="center", fontsize=9, color=INK)
+    ax.set_yticks(range(len(types)), [TYPE_NAMES[t] for t in types])
+    ax.invert_yaxis()
+    ax.set_xlim(0, top * 1.2)
+    ax.set_xlabel("Target IoU", color=INK2)
+    for sp in ("top", "right", "left"):
+        ax.spines[sp].set_visible(False)
+    ax.spines["bottom"].set_color(AXIS)
+    ax.tick_params(colors=INK2, length=0)
+    ax.xaxis.grid(True, color=GRID, linewidth=0.8); ax.set_axisbelow(True)
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), frameon=False, ncol=3, fontsize=9, labelcolor=INK)
+    title(fig, "Thin lamps are hard for every model, hardest for DPT-Large",
+          "Mean target IoU over all views; models with convolutional early layers do about 2× better on lamps")
+    fig.savefig(f"{out}/hard_objects.png", dpi=200); plt.close(fig)
 
 def pick_examples(res):
     L, U = res["large"], res["upernet"]
@@ -205,10 +266,18 @@ def main():
     ap.add_argument("root")
     ap.add_argument("--out", default="/kaggle/working/pose_figures" if os.path.exists("/kaggle") else "outputs/pose_figures")
     ap.add_argument("--no-models", action="store_true", help="skip examples.png (no GPU needed)")
+    ap.add_argument("--charts-only", action="store_true", help="only the CSV-based charts (no images needed)")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
 
     res = load_results()
+    iou_by_angle(res, args.out)
+    found_rate(res, args.out)
+    type_by_angle(res, args.out, "SOFA")
+    hard_objects(res, args.out)
+    if args.charts_only:
+        print("saved charts to", args.out)
+        return
     imgs, masks = index_files(args.root)
     cases, sofa_scene = pick_examples(res)
     L = res["large"]
@@ -220,8 +289,6 @@ def main():
         for s in sorted(L[L.abo_type == t].scene.unique())[:3]:
             rows.append((f"{TYPE_NAMES[t]} {s}", views_by_scene(L, s)))
     sheet(rows, imgs, f"{args.out}/front_check.png", "Which angle shows the front?")
-    iou_by_angle(res, args.out)
-    found_rate(res, args.out)
     print("example cases:", cases)
     if not args.no_models:
         off = gt_offset(pd.read_csv("outputs/abo_scenes.csv").assign(
